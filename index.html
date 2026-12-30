@@ -1,2069 +1,1006 @@
 <!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>🍁 Canada Day Cornhole Classic</title>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Christmas carol book</title>
+<meta name="claude:search" content="A Christmas carol songbook with the words and guitar or piano chords to 25 traditional carols. Search by title or any remembered line, open a carol in large type, see chord shapes, change the key and text size, step to the next one, copy the words and save favourites as a singing list. Cranberry sky over a snowy village church. Also: carol lyrics app, hymn sheet, sing-along book.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
-  @import url('https://fonts.googleapis.com/css2?family=Black+Han+Sans&family=Inter:wght@400;500;600;700&family=Bebas+Neue&display=swap');
-
-  :root {
-    --red: #D52B1E;
-    --red-dark: #A31F14;
-    --red-light: #FF4136;
-    --white: #FFFFFF;
-    --off-white: #F8F5F0;
-    --cream: #FFF9F0;
-    --gold: #E8A020;
-    --black: #1A1A1A;
-    --gray: #6B7280;
-    --gray-light: #E5E7EB;
-    --green-win: #16A34A;
-    --blue-info: #2563EB;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'Inter', sans-serif;
-    background: var(--off-white);
-    color: var(--black);
-    min-height: 100vh;
-  }
-
-  /* HEADER */
-  header {
-    background: var(--red);
-    padding: 0;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 12px rgba(213,43,30,0.4);
-  }
-
-  .maple-stripe {
-    height: 6px;
-    background: repeating-linear-gradient(90deg, var(--red) 0px, var(--red) 60px, var(--white) 60px, var(--white) 120px);
-    opacity: 0.3;
-  }
-
-  .header-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 12px 24px;
-    gap: 12px;
-  }
-
-  .header-title {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .maple-leaf-icon {
-    font-size: 32px;
-    line-height: 1;
-    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
-  }
-
-  .title-text h1 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    color: var(--white);
-    letter-spacing: 2px;
-    line-height: 1;
-  }
-
-  .title-text p {
-    font-size: 11px;
-    color: rgba(255,255,255,0.75);
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    margin-top: 2px;
-  }
-
-  .header-status {
-    background: rgba(255,255,255,0.15);
-    border: 1px solid rgba(255,255,255,0.25);
-    border-radius: 20px;
-    padding: 4px 14px;
-    font-size: 12px;
-    color: var(--white);
-    font-weight: 600;
-    letter-spacing: 0.5px;
-  }
-
-  /* NAV TABS */
-  nav {
-    background: var(--red-dark);
-    display: flex;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
-  nav::-webkit-scrollbar { display: none; }
-
-  nav button {
-    background: none;
-    border: none;
-    color: rgba(255,255,255,0.6);
-    padding: 12px 20px;
-    font-family: 'Inter', sans-serif;
-    font-size: 13px;
-    font-weight: 600;
-    cursor: pointer;
-    white-space: nowrap;
-    letter-spacing: 0.5px;
-    border-bottom: 3px solid transparent;
-    transition: all 0.2s;
-    text-transform: uppercase;
-  }
-
-  nav button:hover { color: var(--white); }
-  nav button.active {
-    color: var(--white);
-    border-bottom-color: var(--gold);
-    background: rgba(255,255,255,0.08);
-  }
-
-  /* MAIN */
-  main {
-    max-width: 900px;
-    margin: 0 auto;
-    padding: 24px 16px 60px;
-  }
-
-  .view { display: none; }
-  .view.active { display: block; }
-
-  /* SECTION HEADER */
-  .section-header {
-    margin-bottom: 20px;
-  }
-
-  .section-header h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 32px;
-    letter-spacing: 2px;
-    color: var(--red);
-    line-height: 1;
-  }
-
-  .section-header p {
-    font-size: 13px;
-    color: var(--gray);
-    margin-top: 4px;
-  }
-
-  /* CARDS */
-  .card {
-    background: var(--white);
-    border-radius: 12px;
-    padding: 20px;
-    border: 1px solid var(--gray-light);
-    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
-    margin-bottom: 16px;
-  }
-
-  .card-title {
-    font-size: 13px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--gray);
-    margin-bottom: 14px;
-  }
-
-  /* FORM ELEMENTS */
-  .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-
-  @media (max-width: 500px) {
-    .form-row { grid-template-columns: 1fr; }
-  }
-
-  .form-group { display: flex; flex-direction: column; gap: 4px; }
-  .form-group label { font-size: 12px; font-weight: 600; color: var(--gray); text-transform: uppercase; letter-spacing: 0.5px; }
-  .form-group input, .form-group select {
-    border: 2px solid var(--gray-light);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    color: var(--black);
-    background: var(--white);
-    transition: border-color 0.2s;
-    outline: none;
-  }
-  .form-group input:focus, .form-group select:focus { border-color: var(--red); }
-
-  /* BUTTONS */
-  .btn {
-    border: none;
-    border-radius: 8px;
-    padding: 11px 20px;
-    font-family: 'Inter', sans-serif;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: all 0.15s;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .btn-primary {
-    background: var(--red);
-    color: var(--white);
-  }
-  .btn-primary:hover { background: var(--red-dark); transform: translateY(-1px); }
-  .btn-primary:active { transform: translateY(0); }
-
-  .btn-secondary {
-    background: var(--gray-light);
-    color: var(--black);
-  }
-  .btn-secondary:hover { background: #D1D5DB; }
-
-  .btn-gold {
-    background: var(--gold);
-    color: var(--white);
-  }
-  .btn-gold:hover { background: #C88A18; transform: translateY(-1px); }
-
-  .btn-danger {
-    background: #FEE2E2;
-    color: #B91C1C;
-  }
-  .btn-danger:hover { background: #FECACA; }
-
-  .btn-sm { padding: 7px 13px; font-size: 12px; }
-  .btn-full { width: 100%; justify-content: center; }
-
-  /* TEAM LIST */
-  .team-list { display: flex; flex-direction: column; gap: 8px; }
-
-  .team-item {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 14px;
-    background: var(--cream);
-    border-radius: 8px;
-    border: 1px solid #F0E8D8;
-  }
-
-  .team-seed {
-    width: 28px;
-    height: 28px;
-    background: var(--red);
-    color: var(--white);
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .team-info { flex: 1; }
-  .team-name { font-weight: 700; font-size: 15px; }
-  .team-players { font-size: 12px; color: var(--gray); margin-top: 1px; }
-  .team-actions { display: flex; gap: 6px; }
-
-  /* BRACKET / MATCHES */
-  .round-label {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 22px;
-    letter-spacing: 2px;
-    color: var(--red);
-    margin: 24px 0 10px;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-  }
-
-  .round-label::after {
-    content: '';
-    flex: 1;
-    height: 2px;
-    background: linear-gradient(90deg, var(--red-light), transparent);
-  }
-
-  .match-card {
-    background: var(--white);
-    border-radius: 12px;
-    border: 2px solid var(--gray-light);
-    overflow: hidden;
-    margin-bottom: 12px;
-    transition: border-color 0.2s;
-  }
-
-  .match-card.active { border-color: var(--red); }
-  .match-card.complete { border-color: var(--green-win); opacity: 0.85; }
-
-  .match-header {
-    background: var(--off-white);
-    padding: 8px 14px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--gray-light);
-  }
-
-  .match-num { font-size: 11px; font-weight: 700; color: var(--gray); text-transform: uppercase; letter-spacing: 1px; }
-  .match-status {
-    font-size: 11px;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 12px;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-  .status-pending { background: #FEF3C7; color: #92400E; }
-  .status-active { background: #FEE2E2; color: var(--red-dark); }
-  .status-done { background: #DCFCE7; color: var(--green-win); }
-
-  .match-body {
-    padding: 14px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .match-team {
-    flex: 1;
-    text-align: center;
-  }
-
-  .match-team-name {
-    font-weight: 700;
-    font-size: 15px;
-    margin-bottom: 4px;
-  }
-
-  .match-team.winner .match-team-name {
-    color: var(--green-win);
-  }
-
-  .match-score-box {
-    width: 52px;
-    height: 52px;
-    border: 2px solid var(--gray-light);
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 28px;
-    margin: 0 auto;
-    color: var(--black);
-    cursor: pointer;
-    transition: all 0.15s;
-    background: var(--white);
-  }
-
-  .match-score-box:hover { border-color: var(--red); background: #FFF5F5; }
-  .match-score-box.winner-score { border-color: var(--green-win); color: var(--green-win); background: #F0FDF4; }
-
-  .match-vs {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
-    color: var(--gray-light);
-    text-align: center;
-    min-width: 30px;
-  }
-
-  .score-input-row {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    padding: 10px 14px;
-    background: var(--cream);
-    border-top: 1px solid var(--gray-light);
-  }
-
-  .score-input-row input {
-    width: 60px;
-    border: 2px solid var(--gray-light);
-    border-radius: 8px;
-    padding: 8px;
-    text-align: center;
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 20px;
-    outline: none;
-  }
-
-  .score-input-row input:focus { border-color: var(--red); }
-  .score-dash { font-family: 'Bebas Neue', sans-serif; font-size: 20px; color: var(--gray); }
-
-  /* SCOREBOARD */
-  .standings-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-  }
-
-  .standings-table th {
-    background: var(--red);
-    color: var(--white);
-    padding: 10px 14px;
-    text-align: left;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-  }
-
-  .standings-table th:first-child { border-radius: 8px 0 0 0; }
-  .standings-table th:last-child { border-radius: 0 8px 0 0; }
-
-  .standings-table td {
-    padding: 10px 14px;
-    border-bottom: 1px solid var(--gray-light);
-  }
-
-  .standings-table tr:last-child td { border-bottom: none; }
-  .standings-table tr:nth-child(even) td { background: var(--off-white); }
-
-  .rank-badge {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    width: 26px;
-    height: 26px;
-    border-radius: 50%;
-    font-size: 12px;
-    font-weight: 700;
-  }
-
-  .rank-1 { background: var(--gold); color: var(--white); }
-  .rank-2 { background: #9CA3AF; color: var(--white); }
-  .rank-3 { background: #CD7F32; color: var(--white); }
-  .rank-other { background: var(--gray-light); color: var(--gray); }
-
-  /* BRACKET VIEW */
-  .bracket-scroll {
-    overflow-x: auto;
-    padding-bottom: 10px;
-  }
-
-  .bracket-grid {
-    display: flex;
-    gap: 20px;
-    min-width: max-content;
-    align-items: flex-start;
-    padding: 10px 0;
-  }
-
-  .bracket-round {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    min-width: 160px;
-  }
-
-  .bracket-round-title {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    color: var(--gray);
-    text-align: center;
-    margin-bottom: 8px;
-    padding: 4px 8px;
-    background: var(--red);
-    color: var(--white);
-    border-radius: 4px;
-  }
-
-  .bracket-match {
-    background: var(--white);
-    border: 2px solid var(--gray-light);
-    border-radius: 8px;
-    margin-bottom: 12px;
-    overflow: hidden;
-    cursor: pointer;
-    transition: border-color 0.2s;
-  }
-
-  .bracket-match:hover { border-color: var(--red); }
-  .bracket-match.done { border-color: var(--green-win); }
-
-  .bracket-team {
-    padding: 7px 10px;
-    font-size: 12px;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    border-bottom: 1px solid var(--gray-light);
-  }
-
-  .bracket-team:last-child { border-bottom: none; }
-  .bracket-team.winner { background: #F0FDF4; color: var(--green-win); }
-  .bracket-team-score { font-family: 'Bebas Neue', sans-serif; font-size: 16px; }
-
-  /* TOAST */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(80px);
-    background: var(--black);
-    color: var(--white);
-    padding: 12px 22px;
-    border-radius: 24px;
-    font-size: 14px;
-    font-weight: 600;
-    z-index: 999;
-    transition: transform 0.3s ease;
-    white-space: nowrap;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
-  }
-
-  .toast.show { transform: translateX(-50%) translateY(0); }
-
-  /* MODAL */
-  .modal-overlay {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.5);
-    z-index: 200;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    display: none;
-  }
-
-  .modal-overlay.open { display: flex; }
-
-  .modal {
-    background: var(--white);
-    border-radius: 16px;
-    padding: 24px;
-    width: 100%;
-    max-width: 400px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.3);
-  }
-
-  .modal h3 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 26px;
-    color: var(--red);
-    letter-spacing: 1px;
-    margin-bottom: 4px;
-  }
-
-  .modal p { font-size: 13px; color: var(--gray); margin-bottom: 16px; }
-
-  .score-stepper {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    margin-bottom: 18px;
-  }
-
-  .stepper-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 12px;
-  }
-
-  .stepper-name { font-weight: 700; font-size: 15px; flex: 1; }
-
-  .stepper-controls {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .stepper-btn {
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 2px solid var(--gray-light);
-    background: var(--white);
-    font-size: 20px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s;
-    font-weight: 700;
-    line-height: 1;
-  }
-
-  .stepper-btn:hover { border-color: var(--red); color: var(--red); }
-
-  .stepper-value {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 36px;
-    min-width: 50px;
-    text-align: center;
-    color: var(--black);
-  }
-
-  .modal-actions { display: flex; gap: 10px; }
-
-  /* EMPTY STATE */
-  .empty-state {
-    text-align: center;
-    padding: 48px 20px;
-    color: var(--gray);
-  }
-
-  .empty-icon { font-size: 52px; margin-bottom: 12px; }
-  .empty-state h3 { font-size: 18px; font-weight: 700; color: var(--black); margin-bottom: 6px; }
-  .empty-state p { font-size: 14px; }
-
-  /* CHAMPION BANNER */
-  .champion-banner {
-    background: linear-gradient(135deg, var(--red), var(--red-dark));
-    border-radius: 16px;
-    padding: 32px;
-    text-align: center;
-    margin-bottom: 24px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .champion-banner::before {
-    content: '🍁';
-    position: absolute;
-    font-size: 120px;
-    opacity: 0.08;
-    top: -20px;
-    left: -20px;
-  }
-
-  .champion-banner::after {
-    content: '🍁';
-    position: absolute;
-    font-size: 120px;
-    opacity: 0.08;
-    bottom: -20px;
-    right: -20px;
-  }
-
-  .champion-banner h2 {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 18px;
-    color: rgba(255,255,255,0.7);
-    letter-spacing: 4px;
-    text-transform: uppercase;
-    margin-bottom: 4px;
-  }
-
-  .champion-name {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 48px;
-    color: var(--gold);
-    letter-spacing: 2px;
-    line-height: 1;
-    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  }
-
-  .champion-trophy { font-size: 42px; margin-bottom: 8px; }
-
-  /* PILLS */
-  .pill {
-    display: inline-block;
-    padding: 3px 10px;
-    border-radius: 12px;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
-  }
-
-  .pill-red { background: #FEE2E2; color: var(--red-dark); }
-  .pill-green { background: #DCFCE7; color: var(--green-win); }
-
-  /* SETUP PANEL */
-  .setup-info {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-    margin-bottom: 16px;
-  }
-
-  .info-tile {
-    background: var(--cream);
-    border: 1px solid #F0E8D8;
-    border-radius: 10px;
-    padding: 12px 16px;
-    flex: 1;
-    min-width: 100px;
-    text-align: center;
-  }
-
-  .info-tile-num {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 36px;
-    color: var(--red);
-    line-height: 1;
-  }
-
-  .info-tile-label { font-size: 11px; color: var(--gray); font-weight: 600; text-transform: uppercase; margin-top: 2px; }
-
-  /* SCORE LIVE */
-  .live-match-strip {
-    background: linear-gradient(90deg, var(--red), var(--red-dark));
-    border-radius: 10px;
-    padding: 14px 18px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 16px;
-    color: var(--white);
-  }
-
-  .live-team { text-align: center; flex: 1; }
-  .live-team-name { font-size: 13px; font-weight: 700; opacity: 0.9; }
-  .live-team-score { font-family: 'Bebas Neue', sans-serif; font-size: 42px; line-height: 1; }
-  .live-vs { font-family: 'Bebas Neue', sans-serif; font-size: 18px; opacity: 0.5; padding: 0 10px; }
-
-  .flag-stripe {
-    height: 4px;
-    background: linear-gradient(90deg, var(--red) 25%, var(--white) 25%, var(--white) 75%, var(--red) 75%);
-    border-radius: 2px;
-    margin-bottom: 20px;
-  }
-
-  /* Responsive */
-  @media (max-width: 600px) {
-    .header-inner { padding: 10px 14px; }
-    .title-text h1 { font-size: 20px; }
-    main { padding: 16px 12px 60px; }
-    .match-body { flex-direction: column; gap: 8px; }
-    .match-score-box { width: 44px; height: 44px; font-size: 24px; }
-  }
+:root{color-scheme:light dark;--bg:light-dark(#fff,#260a12);--ink:light-dark(#2b0d14,#fbeef0);--soft:light-dark(#74505a,#d3aab3);--line:light-dark(#ecd9dd,#4b1f2b);--red:#a3162e;--link:light-dark(#a3162e,#ff9aa8);--tree:light-dark(#1f5c43,#12382b);--far:light-dark(#f3cfd3,#4a1522)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Alegreya,Georgia,serif;overflow-x:clip}
+h1,h2{font-family:"Young Serif",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;background:none;border:0}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.w{max-width:1000px;margin:auto;padding-inline:max(5vw,16px)}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<main id="home">
+<style>
+.sky{background:linear-gradient(#7d0f25,#c8324a);color:#fff;position:relative}
+.sky .w{padding-top:30px}.sky h1{font-size:clamp(34px,8vw,52px)}.sky p{margin:8px 0 0;font-size:18px}
+.sky svg{display:block;width:100%;height:clamp(170px,30vw,290px)}
+.find{position:sticky;top:0;background:var(--bg);z-index:2;padding-block:10px}
+.find .w{display:flex;gap:10px;flex-wrap:wrap}
+#q{flex:1 1 220px;height:48px;border:2px solid var(--link);border-radius:24px;background:var(--bg);padding:0 18px}
+#q::placeholder{color:var(--soft);opacity:1}
+.tabs{display:flex;gap:6px}.tabs button{padding:0 16px;border-radius:24px;border:2px solid var(--line);min-height:48px}
+.tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+#list{list-style:none;margin:0 auto;padding-block:6px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:40px}
+#list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+#list a{flex:1;color:inherit;text-decoration:none;padding:12px 0}
+#list b{display:block;font:400 20px/1.2 "Young Serif",Georgia,serif}#list i{color:var(--soft);font-size:16px}
+.star{width:48px;flex:none;color:var(--link)}.star svg{width:24px;height:24px;display:block;margin:auto;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round}
+.star[aria-pressed=true] svg{fill:currentColor}
+#none{padding-block:24px 60px;color:var(--soft)}
 </style>
-</head>
-<body>
-
-<!-- ═══════════════════════════════════════════════════
-     PUBLIC REGISTRATION PAGE  (default view)
-     URL: index.html
-════════════════════════════════════════════════════ -->
-<div id="page-register">
-  <div style="background:var(--red);padding:0;box-shadow:0 2px 12px rgba(213,43,30,0.4);">
-    <div class="maple-stripe"></div>
-    <div class="header-inner">
-      <div class="header-title">
-        <div class="maple-leaf-icon">🍁</div>
-        <div class="title-text">
-          <h1>Canada Day Cornhole Classic</h1>
-          <p>July 1 &nbsp;·&nbsp; Team Registration</p>
-        </div>
-      </div>
-      <div id="syncStatusReg" style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);">⏳ Connecting…</div>
-    </div>
-  </div>
-
-  <main style="max-width:520px;">
-    <div class="section-header" style="margin-top:24px;">
-      <h2>Register Your Team</h2>
-      <p>Enter your team name, both player names, and cell numbers so we can text you when you're up.</p>
-    </div>
-    <div class="flag-stripe"></div>
-
-    <!-- Registration form -->
-    <div class="card" id="regFormCard">
-      <div class="card-title">Team Sign-Up</div>
-      <div class="form-row">
-        <div class="form-group" style="grid-column:span 2;">
-          <label>Team Name</label>
-          <input type="text" id="regTeamName" placeholder="e.g. Maple Bag Masters" maxlength="30">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Player 1 Name</label>
-          <input type="text" id="regPlayer1" placeholder="First name" maxlength="20">
-        </div>
-        <div class="form-group">
-          <label>Player 1 Cell</label>
-          <input type="tel" id="regPhone1" placeholder="519-555-0100">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Player 2 Name</label>
-          <input type="text" id="regPlayer2" placeholder="First name" maxlength="20">
-        </div>
-        <div class="form-group">
-          <label>Player 2 Cell</label>
-          <input type="tel" id="regPhone2" placeholder="519-555-0101">
-        </div>
-      </div>
-      <button class="btn btn-primary btn-full" onclick="publicRegisterTeam()">🍁 Sign Us Up!</button>
-    </div>
-
-    <!-- Success state (shown after registration) -->
-    <div id="regSuccess" style="display:none;" class="card" style="text-align:center;">
-      <div style="text-align:center;padding:16px 0;">
-        <div style="font-size:52px;margin-bottom:12px;">🎉</div>
-        <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);letter-spacing:1px;" id="regSuccessName"></div>
-        <div style="font-size:14px;color:var(--gray);margin-top:6px;">You're registered! See you July 1st. 🍁</div>
-        <button class="btn btn-secondary" style="margin-top:16px;" onclick="regRegisterAnother()">Register Another Team</button>
-      </div>
-    </div>
-
-    <!-- Registered teams list (names only, no phones) -->
-    <div style="margin-top:24px;">
-      <div class="card-title" style="margin-bottom:10px;">Teams Registered So Far</div>
-      <div id="pubTeamList" class="team-list"></div>
-    </div>
-
-    <div style="margin-top:32px;text-align:center;padding-bottom:40px;">
-      <a href="?admin" style="font-size:12px;color:var(--gray);text-decoration:none;opacity:0.5;">Tournament Director →</a>
-    </div>
-  </main>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     PASSWORD GATE  (shown when ?admin in URL)
-════════════════════════════════════════════════════ -->
-<div id="page-login" style="display:none;">
-  <div style="background:var(--red);padding:0;box-shadow:0 2px 12px rgba(213,43,30,0.4);">
-    <div class="maple-stripe"></div>
-    <div class="header-inner">
-      <div class="header-title">
-        <div class="maple-leaf-icon">🍁</div>
-        <div class="title-text">
-          <h1>Canada Day Cornhole Classic</h1>
-          <p>Tournament Director Access</p>
-        </div>
-      </div>
-    </div>
-  </div>
-  <main style="max-width:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:60px;">
-    <div style="font-size:52px;margin-bottom:16px;">🔒</div>
-    <div style="font-family:'Bebas Neue',sans-serif;font-size:28px;color:var(--red);letter-spacing:2px;margin-bottom:6px;">Director Login</div>
-    <div style="font-size:13px;color:var(--gray);margin-bottom:24px;text-align:center;">Enter the tournament password to manage the bracket and scores.</div>
-    <div class="card" style="width:100%;">
-      <div class="form-group" style="margin-bottom:12px;">
-        <label>Password</label>
-        <input type="password" id="loginPassword" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkPassword()">
-      </div>
-      <div id="loginError" style="display:none;color:var(--red);font-size:13px;margin-bottom:10px;font-weight:600;">Incorrect password. Try again.</div>
-      <button class="btn btn-primary btn-full" onclick="checkPassword()">🍁 Enter</button>
-    </div>
-    <a href="?" style="font-size:12px;color:var(--gray);margin-top:20px;">← Back to Registration</a>
-  </main>
-</div>
-
-<!-- ═══════════════════════════════════════════════════
-     ADMIN APP  (shown after correct password)
-════════════════════════════════════════════════════ -->
-<div id="page-admin" style="display:none;">
-
-<header>
-  <div class="maple-stripe"></div>
-  <div class="header-inner">
-    <div class="header-title">
-      <div class="maple-leaf-icon">🍁</div>
-      <div class="title-text">
-        <h1>Canada Day Cornhole Classic</h1>
-        <p>July 1 &nbsp;·&nbsp; Tournament Management</p>
-      </div>
-    </div>
-    <div style="display:flex;align-items:center;gap:10px;">
-      <div id="syncStatus" style="font-size:12px;font-weight:700;color:rgba(255,255,255,0.7);">⏳ Connecting…</div>
-      <div class="header-status" id="headerStatus">Registration Open</div>
-    </div>
-  </div>
-  <nav>
-    <button class="active" onclick="showView('registration')">📋 Teams</button>
-    <button onclick="showView('bracket')">🏆 Bracket</button>
-    <button onclick="showView('scores')">🎯 Scoreboard</button>
-    <button onclick="showView('matches')">⚙️ Matches</button>
-  </nav>
-</header>
-
-<main>
-
-  <!-- ADMIN TEAMS -->
-  <div id="view-registration" class="view active">
-    <div class="section-header">
-      <h2>Teams</h2>
-      <p>Teams registered here and via the public sign-up page appear below.</p>
-    </div>
-    <div class="flag-stripe"></div>
-
-    <div class="card">
-      <div class="card-title">Add a Team Manually</div>
-      <div class="form-row">
-        <div class="form-group" style="grid-column: span 2;">
-          <label>Team Name</label>
-          <input type="text" id="teamName" placeholder="e.g. Maple Bag Masters" maxlength="30">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Player 1 Name</label>
-          <input type="text" id="player1" placeholder="First name" maxlength="20">
-        </div>
-        <div class="form-group">
-          <label>Player 1 Cell</label>
-          <input type="tel" id="phone1" placeholder="519-555-0100">
-        </div>
-      </div>
-      <div class="form-row">
-        <div class="form-group">
-          <label>Player 2 Name</label>
-          <input type="text" id="player2" placeholder="First name" maxlength="20">
-        </div>
-        <div class="form-group">
-          <label>Player 2 Cell</label>
-          <input type="tel" id="phone2" placeholder="519-555-0101">
-        </div>
-      </div>
-      <button class="btn btn-primary btn-full" onclick="registerTeam()">➕ Add Team</button>
-    </div>
-
-    <div class="setup-info">
-      <div class="info-tile">
-        <div class="info-tile-num" id="statTeams">0</div>
-        <div class="info-tile-label">Teams</div>
-      </div>
-      <div class="info-tile">
-        <div class="info-tile-num" id="statMatches">—</div>
-        <div class="info-tile-label">Matches</div>
-      </div>
-      <div class="info-tile">
-        <div class="info-tile-num" id="statRounds">—</div>
-        <div class="info-tile-label">Rounds</div>
-      </div>
-    </div>
-
-    <div id="teamListContainer">
-      <div class="card-title" style="margin-bottom:10px;">Registered Teams</div>
-      <div class="team-list" id="teamList"></div>
-    </div>
-
-    <div style="margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap;">
-      <button class="btn btn-gold" id="startBtn" onclick="startTournament()" disabled>
-        🎉 Start Tournament
-      </button>
-      <button class="btn btn-secondary" onclick="addSampleTeams()">🎲 Add Sample Teams</button>
-      <button class="btn btn-danger btn-sm" onclick="resetAll()">🗑 Reset Everything</button>
-    </div>
-  </div>
-
-  <!-- BRACKET -->
-  <div id="view-bracket" class="view">
-    <div class="section-header">
-      <h2>Tournament Bracket</h2>
-      <p>Single elimination. Click a match to enter scores.</p>
-    </div>
-    <div class="flag-stripe"></div>
-    <div id="championBanner" style="display:none;"></div>
-    <div class="bracket-scroll">
-      <div class="bracket-grid" id="bracketGrid"></div>
-    </div>
-    <div id="bracketEmpty" class="empty-state">
-      <div class="empty-icon">🏅</div>
-      <h3>No bracket yet</h3>
-      <p>Register at least 4 teams and start the tournament to generate the bracket.</p>
-    </div>
-  </div>
-
-  <!-- SCOREBOARD -->
-  <div id="view-scores" class="view">
-    <div class="section-header">
-      <h2>Scoreboard</h2>
-      <p>Live standings based on match results.</p>
-    </div>
-    <div class="flag-stripe"></div>
-    <div id="scoreboardContent">
-      <div class="empty-state">
-        <div class="empty-icon">📊</div>
-        <h3>No results yet</h3>
-        <p>Complete some matches to see standings.</p>
-      </div>
-    </div>
-  </div>
-
-  <!-- MATCHES -->
-  <div id="view-matches" class="view">
-    <div class="section-header">
-      <h2>Match Centre</h2>
-      <p>Manage all matches and enter scores here.</p>
-    </div>
-    <div class="flag-stripe"></div>
-    <div id="matchList">
-      <div class="empty-state">
-        <div class="empty-icon">🎯</div>
-        <h3>No matches scheduled</h3>
-        <p>Start the tournament to generate matches.</p>
-      </div>
-    </div>
-  </div>
-
+<header class="sky"><div class="w"><h1>Christmas carol book</h1><p>Words and chords for 25 traditional carols</p></div>
+<svg viewBox="0 0 800 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+<g fill="#fff"><circle cx="90" cy="40" r="2"/><circle cx="215" cy="85" r="3"/><circle cx="300" cy="30" r="2"/><circle cx="350" cy="110" r="2"/><circle cx="520" cy="35" r="3"/><circle cx="600" cy="90" r="2"/><circle cx="700" cy="45" r="2"/><circle cx="480" cy="120" r="2"/><circle cx="145" cy="125" r="2"/></g>
+<path d="M255 34l4 15 15 4-15 4-4 15-4-15-15-4 15-4z" fill="#ffe7a6"/>
+<path d="M0 185Q130 120 290 172T560 150T800 170V260H0z" fill="var(--far)"/>
+<g><path d="M400 92l24 44h-48z" fill="#4a0a19"/><path d="M400 92l24 44h-24z" fill="#35060f"/><path d="M398.500 70h3v24h-3zM393 77h14v3h-14z" fill="#ffe7a6"/>
+<path d="M380 136h40v84h-40z" fill="#5e1022"/><path d="M400 136h20v84h-20z" fill="#480a18"/>
+<path d="M420 170h92v50h-92z" fill="#6d1529"/><path d="M414 172l20-30h72l16 30z" fill="var(--bg)"/>
+<path d="M393 160a7 7 0 0114 0v14h-14zM392 220v-20a8 8 0 0116 0v20zM434 208v-16a6 6 0 0112 0v16zM460 208v-16a6 6 0 0112 0v16zM486 208v-16a6 6 0 0112 0v16z" fill="#ffd97a"/></g>
+<g><path d="M250 190h56v32h-56z" fill="#5e1022"/><path d="M242 192l36-26 36 26z" fill="var(--bg)"/><path d="M262 199h11v11h-11zM283 199h11v11h-11z" fill="#ffd97a"/>
+<path d="M590 184h60v34h-60z" fill="#5e1022"/><path d="M582 186l38-28 38 28z" fill="var(--bg)"/><path d="M602 194h12v12h-12zM626 194h12v12h-12z" fill="#ffd97a"/></g>
+<g fill="var(--tree)"><path d="M190 110l26 44h-12l22 36h-14l22 38h-88l22-38h-14l22-36h-12zM340 160l16 28h-8l14 32h-44l14-32h-8zM556 140l18 32h-9l17 46h-52l17-46h-9zM716 96l28 48h-13l24 38h-15l24 44h-96l24-44h-15l24-38h-13z"/></g>
+<g fill="var(--bg)"><path d="M190 110l14 24q-14 8-28 0zM716 96l15 26q-15 8-30 0zM556 140l10 18q-10 6-20 0zM340 160l8 14q-8 5-16 0z"/></g>
+<path d="M0 222Q160 188 330 214T610 212T800 216V261H0z" fill="var(--bg)"/>
+</svg></header>
+<div class="find"><div class="w"><input id="q" type="search" placeholder="Title or a line you remember" aria-label="Search carols" autocomplete="off">
+<div class="tabs"><button id="all" aria-pressed="true">All</button><button id="fav" aria-pressed="false">Saved</button></div></div></div>
+<ul id="list" class="w"></ul><p id="none" class="w" hidden></p>
 </main>
-</div><!-- end page-admin -->
+<article id="song" hidden>
+<style>
+#song header{background:var(--red);color:#fff;padding-block:10px 26px}#song header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
+.top{display:flex;justify-content:space-between}#song .star{color:#fff}#song :is(header) :focus-visible{outline-color:#fff}
+h2{font-size:clamp(32px,7vw,48px);padding-top:8px;outline:0}#by{margin:10px 0 0}
+#words{font-size:var(--s,21px);line-height:1.45;padding-block:26px 120px}
+#words p{margin:0 0 1.2em;max-width:36em}#words span{display:block;padding-left:1.2em;text-indent:-1.2em}
+#words .r{font-style:italic;color:var(--link)}
+nav{position:fixed;inset:auto 0 0;background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav .w{display:flex;justify-content:space-between;gap:4px;padding-block:6px}nav button{padding:0 12px;border-radius:22px;color:var(--link);font-weight:600}nav button:hover{background:var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;padding-top:16px}
+.seg,.key{display:flex;align-items:center;gap:4px}.seg button{padding:0 14px;border:2px solid var(--line);border-radius:22px}
+.seg [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.key button{width:44px;border:2px solid var(--line);border-radius:22px;font-size:20px}.key output{min-width:86px;text-align:center}
+#dia{display:flex;gap:14px;padding-top:16px;overflow-x:auto}#dia figure{margin:0;flex:none;text-align:center}
+#dia figcaption{font-weight:600;color:var(--link)}#dia svg{display:block;stroke:var(--ink)}
+#hint{color:var(--soft);padding-top:10px;margin-bottom:0;font-size:16px}
+#words .n{white-space:nowrap}#words :is(.n,.c){display:inline;padding:0;text-indent:0}#words .c{display:inline-block}
+#words .c b{display:block;font:600 .8em/1.25 Alegreya,Georgia,serif;font-style:normal;color:var(--link);padding-right:.35em;min-height:1.25em}
+</style>
+<header><div class="w"><div class="top"><a href="#carols" id="back">All carols</a><button class="star" id="keep"></button></div><h2 id="t" tabindex="-1"></h2><p id="by"></p></div></header>
+<div class="w bar"><div class="seg" role="group" aria-label="Show"><button id="m0">Words</button><button id="m1">Guitar</button><button id="m2">Piano</button></div>
+<div class="key" id="keys"><button id="down" aria-label="Lower the key">−</button><output id="key"></output><button id="up" aria-label="Raise the key">+</button></div></div>
+<div id="dia" class="w" tabindex="0" role="group" aria-label="Chord shapes"></div><p id="hint" class="w"></p>
+<div id="words" class="w"></div>
+<nav aria-label="Carol controls"><div class="w"><button id="prev">Previous</button><button id="less" aria-label="Smaller text">A−</button><button id="more" aria-label="Larger text">A+</button><button id="copy">Copy</button><button id="next">Next</button></div></nav>
+</article>
+<script>
+{
+// Each carol: title | credit, then stanzas split by blank lines. "*" starts a refrain; "@" repeats it. [G] marks a chord
+// before the syllable it falls on, in the first verse and refrain only.
+const raw=String.raw`
+Silent Night|Joseph Mohr, 1816. English by John Freeman Young, 1859
+[C]Silent night, holy night,
+[G7]All is calm, [C]all is bright
+[F]Round yon Virgin [C]Mother and Child.
+[F]Holy Infant so [C]tender and mild,
+[G7]Sleep in heavenly [C]peace,
+[C]Sleep in [G7]heavenly [C]peace.
 
-<!-- NOTIFY MODAL -->
-<div class="modal-overlay" id="notifyModal">
-  <div class="modal">
-    <h3>💬 Notify Teams</h3>
-    <p id="notifyMatchLabel" style="font-weight:600;color:var(--black);margin-bottom:4px;"></p>
-    <p style="margin-bottom:14px;">Tap Text to open a pre-filled message in your Messages app.</p>
-    <div id="notifyPhoneList" style="margin-bottom:18px;"></div>
-    <button class="btn btn-secondary btn-full" onclick="closeNotifyModal()">Done</button>
-  </div>
-</div>
+Silent night, holy night,
+Shepherds quake at the sight;
+Glories stream from heaven afar,
+Heavenly hosts sing Alleluia!
+Christ the Saviour is born,
+Christ the Saviour is born!
 
-<!-- SCORE MODAL -->
-<div class="modal-overlay" id="scoreModal">
-  <div class="modal" style="max-width:460px;max-height:90vh;overflow-y:auto;">
-    <h3 id="modalTitle">Live Scoring</h3>
-    <p id="modalSubtitle" style="margin-bottom:14px;"></p>
+Silent night, holy night,
+Son of God, love's pure light
+Radiant beams from Thy holy face,
+With the dawn of redeeming grace,
+Jesus, Lord, at Thy birth,
+Jesus, Lord, at Thy birth.
+===
+O Come, All Ye Faithful|Latin, attributed to John Francis Wade, 18th century. English by Frederick Oakeley, 1841, and others
+O [G]come, all ye [D]faithful, [G]joyful and [C]tri[G]um[D]phant,
+O [Em]come [A7]ye, O [D]come [G]ye to [D]Beth[A7]le[D]hem;
+[G]Come and be[C]hold [G]Him, [D]born the [G]King of [D]angels:
 
-    <!-- Running totals -->
-    <div style="display:flex;gap:10px;margin-bottom:16px;">
-      <div id="totalA" style="flex:1;background:var(--off-white);border-radius:10px;padding:10px;text-align:center;border:2px solid var(--gray-light);">
-        <div id="totalNameA" style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;"></div>
-        <div id="totalScoreA" style="font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;color:var(--black);">0</div>
-        <div style="font-size:10px;color:var(--gray);">pts</div>
-      </div>
-      <div style="display:flex;align-items:center;font-family:'Bebas Neue',sans-serif;font-size:18px;color:var(--gray-light);">VS</div>
-      <div id="totalB" style="flex:1;background:var(--off-white);border-radius:10px;padding:10px;text-align:center;border:2px solid var(--gray-light);">
-        <div id="totalNameB" style="font-size:11px;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:0.5px;margin-bottom:2px;"></div>
-        <div id="totalScoreB" style="font-family:'Bebas Neue',sans-serif;font-size:42px;line-height:1;color:var(--black);">0</div>
-        <div style="font-size:10px;color:var(--gray);">pts</div>
-      </div>
-    </div>
+*O [G]come, let us a[D]dore [G]Him,
+O [G]come, let us a[D]dore [G]Him,
+O [C]come, [G]let us a[D]dore [G]Him,
+[G]Christ [D7]the [G]Lord.
 
-    <!-- Win indicator -->
-    <div id="winIndicator" style="display:none;text-align:center;background:#DCFCE7;border-radius:8px;padding:8px;margin-bottom:12px;font-weight:700;color:var(--green-win);font-size:14px;"></div>
+God of God, Light of Light,
+Lo! He abhors not the Virgin's womb;
+Very God, begotten, not created:
 
-    <!-- Round log -->
-    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray);margin-bottom:8px;">Round Log</div>
-    <div id="roundLog" style="margin-bottom:14px;max-height:140px;overflow-y:auto;"></div>
+@
 
-    <!-- Current round entry -->
-    <div id="roundEntry" style="background:var(--cream);border-radius:10px;padding:14px;border:1px solid #F0E8D8;margin-bottom:14px;">
-      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--gray);margin-bottom:10px;">Round <span id="roundNum">1</span></div>
-      <div id="roundTeamA" style="margin-bottom:10px;"></div>
-      <div id="roundTeamB"></div>
-    </div>
+Sing, choirs of angels, sing in exultation,
+Sing, all ye citizens of heaven above;
+Glory to God, in the highest:
 
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-secondary" style="flex:1;min-width:80px;" onclick="closeModal()">Cancel</button>
-      <button class="btn btn-secondary btn-sm" onclick="undoRound()" id="undoBtn" style="display:none;">↩ Undo</button>
-      <button class="btn btn-primary" style="flex:1;min-width:80px;" onclick="commitRound()" id="commitBtn">➕ Add Round</button>
-      <button class="btn btn-gold" style="width:100%;display:none;" id="saveMatchBtn" onclick="saveScore()">🏆 Save Match Result</button>
-    </div>
-  </div>
-</div>
+@
 
-<!-- TOAST -->
-<div class="toast" id="toast"></div>
+Yea, Lord, we greet Thee, born this happy morning,
+Jesus, to Thee be glory given;
+Word of the Father, now in flesh appearing:
 
-<script type="module">
-// ═══════════════════════════════════════════════════════════════
-//  FIREBASE CONFIG — paste your values from Firebase console here
-// ═══════════════════════════════════════════════════════════════
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
-import { getDatabase, ref, set, onValue } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+@
+===
+Joy to the World|Isaac Watts, 1719
+[D]Joy to the world! the Lord [A7]is [D]come;
+Let [G]earth re[A7]ceive her [D]King;
+Let [D]every heart prepare Him room,
+And [D]heaven and nature sing,
+And [A7]heaven and nature sing,
+And [D]heaven, and [G]heaven, [D]and [A7]nature [D]sing.
 
-const firebaseConfig = {
-  apiKey:            "PASTE_YOUR_API_KEY_HERE",
-  authDomain:        "PASTE_YOUR_PROJECT_ID_HERE.firebaseapp.com",
-  databaseURL:       "PASTE_YOUR_DATABASE_URL_HERE",
-  projectId:         "PASTE_YOUR_PROJECT_ID_HERE",
-  storageBucket:     "PASTE_YOUR_PROJECT_ID_HERE.appspot.com",
-  messagingSenderId: "PASTE_YOUR_SENDER_ID_HERE",
-  appId:             "PASTE_YOUR_APP_ID_HERE"
-};
-// ═══════════════════════════════════════════════════════════════
+Joy to the earth! the Saviour reigns;
+Let men their songs employ;
+While fields and floods, rocks, hills, and plains
+Repeat the sounding joy,
+Repeat the sounding joy,
+Repeat, repeat the sounding joy.
 
-const app = initializeApp(firebaseConfig);
-const db  = getDatabase(app);
-const DB_PATH = 'tournament';
+No more let sins and sorrows grow,
+Nor thorns infest the ground;
+He comes to make His blessings flow
+Far as the curse is found,
+Far as the curse is found,
+Far as, far as the curse is found.
 
-// ─── STATE ───────────────────────────────────────────────────────────────────
-let state = {
-  teams: [],
-  rounds: [],
-  started: false,
-  champion: null,
-};
+He rules the world with truth and grace,
+And makes the nations prove
+The glories of His righteousness,
+And wonders of His love,
+And wonders of His love,
+And wonders, wonders of His love.
+===
+Hark! The Herald Angels Sing|Charles Wesley, 1739, altered by George Whitefield and others
+[G]Hark! the herald angels [D]sing,
+"[G]Glory [C]to the [G]new[D]born [G]King;
+[G]Peace on earth, and [Em]mercy [A7]mild,
+[D]God and sinners re[A7]con[D]ciled!"
+[G]Joyful, all ye [C]na[G]tions, [D]rise,
+[G]Join the triumph [C]of [G]the [D]skies;
+[C]With the angelic [Am]host [E7]pro[Am]claim,
+"[D]Christ is [G]born in Beth[D]le[G]hem!"
 
-let _suppressRender = false;
+*[C]Hark! the herald [Am]an[E7]gels [Am]sing,
+"[D]Glory [G]to the new[D]born [G]King!"
 
-// ─── SYNC STATUS ─────────────────────────────────────────────────────────────
-function setSyncStatus(status) {
-  const map = {
-    connected: { text: '🟢 Live', color: '#16A34A' },
-    saving:    { text: '🔄 Saving…', color: '#D97706' },
-    offline:   { text: '🔴 Offline', color: '#DC2626' },
-  };
-  const s = map[status] || map.offline;
-  ['syncStatus','syncStatusReg'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) { el.textContent = s.text; el.style.color = s.color; }
-  });
+Christ, by highest heaven adored,
+Christ, the everlasting Lord,
+Late in time behold Him come,
+Offspring of a virgin's womb.
+Veiled in flesh the Godhead see;
+Hail the incarnate Deity,
+Pleased as man with man to dwell,
+Jesus, our Emmanuel.
+
+@
+
+Hail, the heaven-born Prince of Peace!
+Hail, the Sun of Righteousness!
+Light and life to all He brings,
+Risen with healing in His wings.
+Mild He lays His glory by,
+Born that man no more may die,
+Born to raise the sons of earth,
+Born to give them second birth.
+
+@
+===
+O Holy Night|Placide Cappeau, 1847. English by John Sullivan Dwight, 1855
+O [C]holy night! the [F]stars are brightly [C]shining,
+It is the [C]night of the [G7]dear Saviour's [C]birth.
+[C]Long lay the world in [F]sin and error [C]pining,
+Till He ap[Em]peared and the [B7]soul felt its [Em]worth.
+A [G7]thrill of hope, the [C]weary world rejoices,
+For [G7]yonder breaks a [C]new and glorious morn.
+[Am]Fall on your [Em]knees! O [Dm]hear the angel [Am]voices!
+O [C]night di[G7]vine, O [C]night [F]when [C]Christ [G7]was [C]born!
+O [G7]night divine, O [C]night, O [G7]night di[C]vine!
+
+Led by the light of faith serenely beaming,
+With glowing hearts by His cradle we stand.
+So led by light of a star sweetly gleaming,
+Here came the wise men from Orient land.
+The King of kings lay thus in lowly manger,
+In all our trials born to be our friend.
+He knows our need, to our weakness is no stranger.
+Behold your King, before Him lowly bend!
+Behold your King, before Him lowly bend!
+
+Truly He taught us to love one another;
+His law is love and His gospel is peace.
+Chains shall He break, for the slave is our brother,
+And in His name all oppression shall cease.
+Sweet hymns of joy in grateful chorus raise we,
+Let all within us praise His holy name.
+Christ is the Lord! O praise His name forever!
+His power and glory evermore proclaim!
+His power and glory evermore proclaim!
+===
+The First Noel|Traditional English, published 1823 and 1833
+The [D]first No[A]el the [G]angel did [D]say
+Was to [G]certain poor [D]shepherds in [G]fields as [A7]they [D]lay;
+In [D]fields where [A]they lay [G]keeping their [D]sheep,
+On a [G]cold winter's [D]night that was [A7]so [D]deep.
+
+*[D]Noel, [A]Noel, [G]Noel, No[D]el,
+[G]Born is the [D]King of [A7]Isra[D]el.
+
+They looked up and saw a star
+Shining in the east, beyond them far;
+And to the earth it gave great light,
+And so it continued both day and night.
+
+@
+
+And by the light of that same star
+Three wise men came from country far;
+To seek for a king was their intent,
+And to follow the star wherever it went.
+
+@
+
+This star drew nigh to the northwest,
+O'er Bethlehem it took its rest;
+And there it did both stop and stay,
+Right over the place where Jesus lay.
+
+@
+
+Then entered in those wise men three,
+Full reverently upon their knee,
+And offered there, in His presence,
+Their gold and myrrh and frankincense.
+
+@
+
+Then let us all with one accord
+Sing praises to our heavenly Lord,
+That hath made heaven and earth of naught,
+And with His blood mankind hath bought.
+
+@
+===
+Away in a Manger|American, 1880s. Third verse published 1892
+A[G]way in a manger, no [C]crib for a [G]bed,
+The [D7]little Lord Jesus laid [G]down His sweet head;
+The [G]stars in the bright sky looked [C]down where He [G]lay,
+The [D7]little Lord [G]Jesus, a[C]sleep on [D7]the [G]hay.
+
+The cattle are lowing, the Baby awakes,
+But little Lord Jesus, no crying He makes.
+I love Thee, Lord Jesus, look down from the sky,
+And stay by my cradle till morning is nigh.
+
+Be near me, Lord Jesus, I ask Thee to stay
+Close by me forever, and love me, I pray.
+Bless all the dear children in Thy tender care,
+And fit us for heaven to live with Thee there.
+===
+God Rest Ye Merry, Gentlemen|Traditional English, 18th century or earlier
+[Em]God rest ye merry, gentlemen,
+Let [C]nothing you dis[B7]may,
+Re[Em]member Christ our Saviour
+Was [C]born on Christmas [B7]Day,
+To [Am]save us all from [G]Satan's power
+When [Em]we were gone a[D]stray.
+
+*O [G]tidings of [B7]comfort and [Em]joy,
+Comfort and [D]joy,
+O [G]tidings of [B7]comfort and [Em]joy.
+
+From God our heavenly Father
+A blessed angel came,
+And unto certain shepherds
+Brought tidings of the same,
+How that in Bethlehem was born
+The Son of God by name.
+
+@
+
+"Fear not," then said the angel,
+"Let nothing you affright;
+This day is born a Saviour
+Of a pure virgin bright,
+To free all those who trust in Him
+From Satan's power and might."
+
+@
+
+The shepherds at those tidings
+Rejoiced much in mind,
+And left their flocks a-feeding
+In tempest, storm and wind,
+And went to Bethlehem straightway,
+This blessed Babe to find.
+
+@
+
+Now to the Lord sing praises,
+All you within this place,
+And with true love and brotherhood
+Each other now embrace;
+This holy tide of Christmas
+All others doth deface.
+
+@
+===
+O Little Town of Bethlehem|Phillips Brooks, 1868
+O [G]little town of [Am]Bethlehem,
+How [D7]still we see thee [G]lie!
+A[G]bove thy [E7]deep and [Am]dreamless sleep
+The [G]silent [D7]stars go [G]by.
+Yet [G]in thy dark streets [B7]shineth
+The [Em]everlasting [B7]Light;
+The [G]hopes and fears of [Am]all the years
+Are [G]met in [D7]thee to[G]night.
+
+For Christ is born of Mary,
+And gathered all above,
+While mortals sleep, the angels keep
+Their watch of wondering love.
+O morning stars, together
+Proclaim the holy birth!
+And praises sing to God the King,
+And peace to men on earth.
+
+How silently, how silently,
+The wondrous gift is given!
+So God imparts to human hearts
+The blessings of His heaven.
+No ear may hear His coming,
+But in this world of sin,
+Where meek souls will receive Him still,
+The dear Christ enters in.
+
+O holy Child of Bethlehem,
+Descend to us, we pray!
+Cast out our sin and enter in,
+Be born in us today.
+We hear the Christmas angels
+The great glad tidings tell;
+O come to us, abide with us,
+Our Lord Emmanuel!
+===
+Angels We Have Heard on High|Traditional French. English after James Chadwick, 1862
+[G]Angels we have [D]heard on [G]high
+[G]Sweetly singing [D]o'er the [G]plains,
+[G]And the mountains [D]in re[G]ply
+[G]Echoing their [D]joyous [G]strains.
+
+*[G Em Am D G C]Glo[D]ria [G]in excel[C]sis [G]De[D]o,
+[G Em Am D G C]Glo[D]ria [G]in excel[C]sis [G D]De[G]o!
+
+Shepherds, why this jubilee?
+Why your joyous strains prolong?
+What the gladsome tidings be
+Which inspire your heavenly song?
+
+@
+
+Come to Bethlehem and see
+Him whose birth the angels sing;
+Come, adore on bended knee
+Christ the Lord, the newborn King.
+
+@
+
+See Him in a manger laid,
+Whom the choirs of angels praise;
+Mary, Joseph, lend your aid,
+While our hearts in love we raise.
+
+@
+===
+What Child Is This?|William Chatterton Dix, 1865
+What [Em]Child is [G]this, who, [D]laid to [Bm]rest,
+On [Em]Mary's [Am]lap is [B7]sleeping?
+Whom [Em]angels [G]greet with [D]anthems [Bm]sweet,
+While [Em]shepherds [B7]watch are [Em]keeping?
+
+[G]This, this is [D]Christ the [Bm]King,
+Whom [Em]shepherds [C]guard and [B7]angels sing;
+[G]Haste, haste to [D]bring Him [Bm]laud,
+The [Em]Babe, the [B7]Son of [Em]Mary.
+
+Why lies He in such mean estate,
+Where ox and ass are feeding?
+Good Christian, fear: for sinners here
+The silent Word is pleading.
+
+Nails, spear shall pierce Him through,
+The cross be borne for me, for you;
+Hail, hail the Word made flesh,
+The Babe, the Son of Mary.
+
+So bring Him incense, gold and myrrh,
+Come, peasant, king, to own Him;
+The King of kings salvation brings,
+Let loving hearts enthrone Him.
+
+Raise, raise the song on high,
+The Virgin sings her lullaby;
+Joy, joy, for Christ is born,
+The Babe, the Son of Mary.
+===
+We Three Kings|John Henry Hopkins Jr., 1857
+[Em]We three [B7]kings of [Em]Orient are;
+[Em]Bearing [B7]gifts we [Em]traverse afar,
+[Em]Field and [D]fountain, [G]moor and mountain,
+[Am]Following [B7]yonder [Em]star.
+
+*[D]O [G]star of wonder, [C]star of [G]night,
+[G]Star with royal [C]beauty [G]bright,
+[Em]Westward [D]leading, [C]still pro[D]ceeding,
+[G]Guide us to thy [C]perfect [G]light.
+
+Born a King on Bethlehem's plain,
+Gold I bring to crown Him again,
+King forever, ceasing never,
+Over us all to reign.
+
+@
+
+Frankincense to offer have I;
+Incense owns a Deity nigh;
+Prayer and praising, all men raising,
+Worship Him, God on high.
+
+@
+
+Myrrh is mine; its bitter perfume
+Breathes a life of gathering gloom;
+Sorrowing, sighing, bleeding, dying,
+Sealed in the stone-cold tomb.
+
+@
+
+Glorious now behold Him arise,
+King and God and Sacrifice;
+Alleluia, Alleluia,
+Earth to heaven replies.
+
+@
+===
+It Came Upon the Midnight Clear|Edmund Sears, 1849
+It [G]came up[C]on the [G]midnight clear,
+That [C]glorious [A7]song of [D7]old,
+From [G]angels [C]bending [G]near the earth
+To [C]touch their [D7]harps of [G]gold:
+"Peace [B7]on the earth, good [Em]will to men,
+From [D]heaven's all-[A7]gracious [D]King."
+The [G]world in [C]solemn [G]stillness lay
+To [C]hear the [D7]angels [G]sing.
+
+Still through the cloven skies they come
+With peaceful wings unfurled,
+And still their heavenly music floats
+O'er all the weary world;
+Above its sad and lowly plains
+They bend on hovering wing,
+And ever o'er its Babel sounds
+The blessed angels sing.
+
+And ye, beneath life's crushing load,
+Whose forms are bending low,
+Who toil along the climbing way
+With painful steps and slow,
+Look now! for glad and golden hours
+Come swiftly on the wing.
+O rest beside the weary road,
+And hear the angels sing!
+
+For lo! the days are hastening on,
+By prophet bards foretold,
+When with the ever-circling years
+Comes round the age of gold;
+When peace shall over all the earth
+Its ancient splendours fling,
+And the whole world give back the song
+Which now the angels sing.
+===
+O Come, O Come, Emmanuel|Medieval Latin antiphons. English by John Mason Neale, 1851, revised 1861
+O [Em]come, O [G]come, Em[Am]man[D]u[G]el,
+And [Am]ransom [Em]captive [Am]Is[Bm]ra[Em]el,
+That [Am]mourns in [Em]lonely [D]exile [Em]here
+Un[G]til the [Em]Son of [Am]God [D]ap[G]pear.
+
+*[D]Rejoice! [Em]Rejoice! Em[Am]man[D]u[G]el
+Shall [Am]come to [Em]thee, O [Am]Is[Bm]ra[Em]el.
+
+O come, Thou Rod of Jesse, free
+Thine own from Satan's tyranny;
+From depths of hell Thy people save,
+And give them victory o'er the grave.
+
+@
+
+O come, Thou Dayspring, come and cheer
+Our spirits by Thine advent here;
+Disperse the gloomy clouds of night,
+And death's dark shadows put to flight.
+
+@
+
+O come, Thou Key of David, come
+And open wide our heavenly home;
+Make safe the way that leads on high,
+And close the path to misery.
+
+@
+
+O come, O come, Thou Lord of might,
+Who to Thy tribes, on Sinai's height,
+In ancient times didst give the law
+In cloud, and majesty, and awe.
+
+@
+===
+Good King Wenceslas|John Mason Neale, 1853
+[G]Good King Wenceslas looked out
+[C]On the [D]feast of [G]Stephen,
+[G]When the snow lay round about,
+[C]Deep and [D]crisp and [G]even;
+[G]Brightly shone the moon [D]that [G]night,
+[C]Though the [D]frost was [G]cruel,
+[G]When a [C]poor man [Em]came in [D]sight,
+[G]Gathering [D]winter [C]fu[G]el.
+
+"Hither, page, and stand by me,
+If thou know'st it, telling,
+Yonder peasant, who is he?
+Where and what his dwelling?"
+"Sire, he lives a good league hence,
+Underneath the mountain,
+Right against the forest fence,
+By Saint Agnes' fountain."
+
+"Bring me flesh and bring me wine,
+Bring me pine logs hither;
+Thou and I will see him dine,
+When we bear them thither."
+Page and monarch, forth they went,
+Forth they went together,
+Through the rude wind's wild lament
+And the bitter weather.
+
+"Sire, the night is darker now,
+And the wind blows stronger;
+Fails my heart, I know not how;
+I can go no longer."
+"Mark my footsteps, good my page,
+Tread thou in them boldly:
+Thou shalt find the winter's rage
+Freeze thy blood less coldly."
+
+In his master's steps he trod,
+Where the snow lay dinted;
+Heat was in the very sod
+Which the saint had printed.
+Therefore, Christian men, be sure,
+Wealth or rank possessing,
+Ye who now will bless the poor
+Shall yourselves find blessing.
+===
+Deck the Halls|Welsh melody. English after Thomas Oliphant, 1862, in the version printed 1877
+[D]Deck the halls with boughs of holly,
+[A7]Fa la la la [D]la, [A7]la la la [D]la!
+[D]'Tis the season to be jolly,
+[A7]Fa la la la [D]la, [A7]la la la [D]la!
+[A7]Don we now our [D]gay apparel,
+[D]Fa la la, la la la, [E7]la la [A]la!
+[D]Troll the ancient Yuletide carol,
+[G]Fa la la la [D]la, [A7]la la la [D]la!
+
+See the blazing Yule before us,
+Fa la la la la, la la la la!
+Strike the harp and join the chorus,
+Fa la la la la, la la la la!
+Follow me in merry measure,
+Fa la la, la la la, la la la!
+While I tell of Yuletide treasure,
+Fa la la la la, la la la la!
+
+Fast away the old year passes,
+Fa la la la la, la la la la!
+Hail the new, ye lads and lasses,
+Fa la la la la, la la la la!
+Sing we joyous all together,
+Fa la la, la la la, la la la!
+Heedless of the wind and weather,
+Fa la la la la, la la la la!
+===
+Jingle Bells|James Lord Pierpont, 1857. Three of the four verses
+[G]Dashing through the snow
+In a one-horse open [C]sleigh,
+O'er the [D7]fields we go,
+Laughing all the [G]way;
+[G]Bells on bobtail ring,
+Making spirits [C]bright;
+What [D7]fun it is to ride and sing
+A sleighing song to[G]night!
+
+*[G]Jingle bells, jingle bells,
+Jingle all the way!
+[C]Oh, what fun it [G]is to ride
+In a [A7]one-horse open [D7]sleigh, hey!
+[G]Jingle bells, jingle bells,
+Jingle all the way!
+[C]Oh, what fun it [G]is to ride
+In a [D7]one-horse open [G]sleigh!
+
+A day or two ago
+I thought I'd take a ride,
+And soon Miss Fanny Bright
+Was seated by my side;
+The horse was lean and lank,
+Misfortune seemed his lot,
+He got into a drifted bank,
+And we, we got upsot.
+
+@
+
+Now the ground is white,
+Go it while you're young,
+Take the girls tonight
+And sing this sleighing song;
+Just get a bobtailed bay,
+Two-forty as his speed,
+Hitch him to an open sleigh,
+And crack! you'll take the lead.
+
+@
+===
+Angels from the Realms of Glory|James Montgomery, 1816
+[G]Angels, from the [D]realms of [G]glory,
+[G]Wing your [C]flight o'er [D]all the [G]earth;
+[D]Ye who [G]sang cre[D]ation's story,
+[G]Now pro[D]claim Mes[A7]siah's [D]birth:
+
+*[G]Come and worship, [C]come and worship,
+[D]Worship [G]Christ, the [D7]newborn [G]King.
+
+Shepherds, in the field abiding,
+Watching o'er your flocks by night,
+God with man is now residing,
+Yonder shines the infant Light:
+
+@
+
+Sages, leave your contemplations,
+Brighter visions beam afar;
+Seek the great Desire of nations,
+Ye have seen His natal star:
+
+@
+
+Saints, before the altar bending,
+Watching long in hope and fear,
+Suddenly the Lord, descending,
+In His temple shall appear:
+
+@
+===
+Once in Royal David's City|Cecil Frances Alexander, 1848
+[D]Once in [G]royal [D]David's [G]city
+[D]Stood a [G]lowly [D]cattle [G]shed,
+[D]Where a [G]mother [D]laid her [G]Baby
+[D]In a [G]manger [D]for His [G]bed:
+[C]Mary [G]was that [D]mother [G]mild,
+[C]Jesus [G]Christ her [D]little [G]Child.
+
+He came down to earth from heaven,
+Who is God and Lord of all,
+And His shelter was a stable,
+And His cradle was a stall;
+With the poor, and mean, and lowly,
+Lived on earth our Saviour holy.
+
+And through all His wondrous childhood
+He would honour and obey,
+Love and watch the lowly maiden
+In whose gentle arms He lay:
+Christian children all must be
+Mild, obedient, good as He.
+
+For He is our childhood's pattern;
+Day by day like us He grew;
+He was little, weak and helpless,
+Tears and smiles like us He knew;
+And He feeleth for our sadness,
+And He shareth in our gladness.
+
+And our eyes at last shall see Him,
+Through His own redeeming love;
+For that Child so dear and gentle
+Is our Lord in heaven above,
+And He leads His children on
+To the place where He is gone.
+
+Not in that poor lowly stable,
+With the oxen standing by,
+We shall see Him, but in heaven,
+Set at God's right hand on high;
+When like stars His children crowned
+All in white shall wait around.
+===
+In the Bleak Midwinter|Christina Rossetti, 1872
+[G]In the bleak mid[Em]winter
+[Am]Frosty wind made [D]moan,
+[G]Earth stood hard as [Em]iron,
+[Am]Water [D]like a [G]stone;
+[C]Snow had fallen, [Em]snow on snow,
+[G]Snow on [D]snow,
+[G]In the bleak mid[Em]winter,
+[Am]Long [D]a[G]go.
+
+Our God, heaven cannot hold Him,
+Nor earth sustain;
+Heaven and earth shall flee away
+When He comes to reign:
+In the bleak midwinter
+A stable place sufficed
+The Lord God Almighty,
+Jesus Christ.
+
+Enough for Him, whom cherubim
+Worship night and day,
+A breastful of milk
+And a mangerful of hay;
+Enough for Him, whom angels
+Fall down before,
+The ox and ass and camel
+Which adore.
+
+Angels and archangels
+May have gathered there,
+Cherubim and seraphim
+Thronged the air;
+But only His mother
+In her maiden bliss
+Worshipped the Beloved
+With a kiss.
+
+What can I give Him,
+Poor as I am?
+If I were a shepherd
+I would bring a lamb,
+If I were a wise man
+I would do my part,
+Yet what I can I give Him,
+Give my heart.
+===
+The Holly and the Ivy|Traditional English, collected by Cecil Sharp, published 1911
+The [G]holly and the ivy,
+When they [C]are both [G]full [D]grown,
+Of [G]all the trees that are in the wood,
+The [C]holly [D]bears the [G]crown.
+
+*O the [G]rising of the sun
+And the [C]running [G]of the [D]deer,
+The [G]playing of the merry organ,
+Sweet [C]singing [D]in the [G]choir.
+
+The holly bears a blossom
+As white as the lily flower,
+And Mary bore sweet Jesus Christ
+To be our sweet Saviour.
+
+@
+
+The holly bears a berry
+As red as any blood,
+And Mary bore sweet Jesus Christ
+To do poor sinners good.
+
+@
+
+The holly bears a prickle
+As sharp as any thorn,
+And Mary bore sweet Jesus Christ
+On Christmas Day in the morn.
+
+@
+
+The holly bears a bark
+As bitter as any gall,
+And Mary bore sweet Jesus Christ
+For to redeem us all.
+
+@
+===
+I Saw Three Ships|Traditional English, 17th century, as printed 1833
+I [G]saw three ships come [D]sailing in,
+On [G]Christmas Day, on [D]Christmas Day,
+I [G]saw three ships come [D]sailing in,
+On [G]Christmas [C]Day [D]in the [G]morning.
+
+And what was in those ships all three?
+On Christmas Day, on Christmas Day,
+And what was in those ships all three?
+On Christmas Day in the morning.
+
+Our Saviour Christ and His lady,
+On Christmas Day, on Christmas Day,
+Our Saviour Christ and His lady,
+On Christmas Day in the morning.
+
+Pray, whither sailed those ships all three?
+On Christmas Day, on Christmas Day,
+Pray, whither sailed those ships all three?
+On Christmas Day in the morning.
+
+O, they sailed into Bethlehem,
+On Christmas Day, on Christmas Day,
+O, they sailed into Bethlehem,
+On Christmas Day in the morning.
+
+And all the bells on earth shall ring,
+On Christmas Day, on Christmas Day,
+And all the bells on earth shall ring,
+On Christmas Day in the morning.
+
+And all the angels in heaven shall sing,
+On Christmas Day, on Christmas Day,
+And all the angels in heaven shall sing,
+On Christmas Day in the morning.
+
+And all the souls on earth shall sing,
+On Christmas Day, on Christmas Day,
+And all the souls on earth shall sing,
+On Christmas Day in the morning.
+
+Then let us all rejoice amain,
+On Christmas Day, on Christmas Day,
+Then let us all rejoice amain,
+On Christmas Day in the morning.
+===
+The Twelve Days of Christmas|Traditional English, about 1780, in Frederic Austin's 1909 wording
+TWELVE
+===
+While Shepherds Watched Their Flocks|Nahum Tate, 1700
+While [G]shepherds watched their [C]flocks [G]by [D]night,
+All [G]seated [A7]on the [D]ground,
+The [C]angel [Am]of the [D]Lord came down,
+And [D]glory [C]shone [D]a[G]round.
+
+"Fear not," said he, for mighty dread
+Had seized their troubled mind;
+"Glad tidings of great joy I bring
+To you and all mankind.
+
+"To you, in David's town, this day
+Is born of David's line
+A Saviour, who is Christ the Lord,
+And this shall be the sign:
+
+"The heavenly Babe you there shall find
+To human view displayed,
+All meanly wrapped in swathing bands,
+And in a manger laid."
+
+Thus spake the seraph, and forthwith
+Appeared a shining throng
+Of angels praising God, who thus
+Addressed their joyful song:
+
+"All glory be to God on high,
+And to the earth be peace;
+Good will henceforth from heaven to men
+Begin and never cease."
+===
+I Heard the Bells on Christmas Day|Henry Wadsworth Longfellow, 1863. The five verses usually sung
+I [G]heard the bells on [C]Christmas [G]Day
+Their [G]old, fa[Am]miliar [D]carols [G]play,
+And [B7]wild and [Em]sweet
+The [A7]words re[D]peat
+Of [G]peace on [C]earth, good-[D7]will to [G]men!
+
+And thought how, as the day had come,
+The belfries of all Christendom
+Had rolled along
+The unbroken song
+Of peace on earth, good-will to men!
+
+Till, ringing, singing on its way,
+The world revolved from night to day,
+A voice, a chime,
+A chant sublime
+Of peace on earth, good-will to men!
+
+And in despair I bowed my head;
+"There is no peace on earth," I said;
+"For hate is strong,
+And mocks the song
+Of peace on earth, good-will to men!"
+
+Then pealed the bells more loud and deep:
+"God is not dead; nor doth He sleep!
+The Wrong shall fail,
+The Right prevail,
+With peace on earth, good-will to men!"`;
+const day='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split(' ');
+const gift=['A partridge in a pear tree.','Two turtle doves,','Three French hens,','Four calling birds,','Five gold rings,','Six geese a-laying,','Seven swans a-swimming,','Eight maids a-milking,','Nine ladies dancing,','Ten lords a-leaping,','Eleven pipers piping,','Twelve drummers drumming,'];
+const twelve=day.map((d,i)=>[`On the [G]${d} day of Christmas my [D7]true love sent to [G]me`,...gift.slice(0,i+1).map((g,k)=>k===0?(i?'And a':'A')+' [G]partridge [C]in a [D7]pear [G]tree.':k===4?'[G]Five [A7]gold [D]rings,':(i>3&&k===3?'[G]':i>3&&k===2?'[C]':'[D7]')+g).reverse()].join('\n')).join('\n\n');
+// id: [key, tune name if several are in use]
+const info={"silent-night":["C",""],"o-come-all-ye-faithful":["G",""],"joy-to-the-world":["D",""],"hark-the-herald-angels-sing":["G",""],"o-holy-night":["C",""],"the-first-noel":["D",""],"away-in-a-manger":["G","Mueller"],"god-rest-ye-merry-gentlemen":["Em",""],"o-little-town-of-bethlehem":["G","St. Louis"],"angels-we-have-heard-on-high":["G","Gloria"],"what-child-is-this":["Em","Greensleeves"],"we-three-kings":["Em",""],"it-came-upon-the-midnight-clear":["G","Carol"],"o-come-o-come-emmanuel":["Em",""],"good-king-wenceslas":["G",""],"deck-the-halls":["D",""],"jingle-bells":["G",""],"angels-from-the-realms-of-glory":["G","Regent Square"],"once-in-royal-davids-city":["G","Irby"],"in-the-bleak-midwinter":["G","Cranham"],"the-holly-and-the-ivy":["G",""],"i-saw-three-ships":["G",""],"the-twelve-days-of-christmas":["G",""],"while-shepherds-watched-their-flocks":["G","Winchester Old"],"i-heard-the-bells-on-christmas-day":["G","Waltham"]};
+const bare=s=>s.replace(/\[[^\]]+\]/g,'');
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 \n]/g,'').replace(/\s+/g,' ').trim();
+const songs=raw.trim().split('\n===\n').map(s=>{
+  const n=s.indexOf('\n'),[title,by]=s.slice(0,n).split('|');let body=s.slice(n+1);if(body==='TWELVE')body=twelve;
+  let ref='';const st=body.split('\n\n').map(v=>{if(v[0]==='*')ref=v.slice(1);return v[0]==='*'||v==='@'?{r:1,l:ref.split('\n')}:{l:v.split('\n')}});
+  return{id:plain(title).replace(/ /g,'-'),title,by,st,key:plain(bare(title+' '+by+' '+st.map(x=>x.l.join(' ')).join(' '))),text:title+'\n\n'+st.map(x=>x.l.join('\n')).join('\n\n')}});
+const $=i=>document.getElementById(i),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+let saved=load('carols-saved',[]),size=load('carols-size',21),only=false,cur=null,y=0;
+const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.900 6.300.7-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.7z"/></svg>';
+const shown=()=>{const q=plain($('q').value);return songs.filter(s=>(!only||saved.includes(s.id))&&s.key.includes(q))};
+const list=()=>{const a=shown();
+  $('list').innerHTML=a.map(s=>`<li><a href="#${s.id}"><b>${s.title}</b><i>${bare(s.st[0].l[0])}</i></a><button class="star" data-id="${s.id}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${s.title}">${star}</button></li>`).join('');
+  $('none').hidden=a.length>0;$('none').textContent=only&&!saved.length?'Nothing saved yet. Tap the star beside a carol to add it to your singing list.':'No carol matches that. Try fewer words.';
+  $('all').setAttribute('aria-pressed',!only);$('fav').setAttribute('aria-pressed',only)};
+const mark=()=>{$('keep').innerHTML=star;$('keep').setAttribute('aria-pressed',saved.includes(cur.id));$('keep').setAttribute('aria-label','Save '+cur.title)};
+const flip=id=>{saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store('carols-saved',saved);list()};
+const scale=()=>{document.documentElement.style.setProperty('--s',size+'px');store('carols-size',size)};
+let mode=load('carols-mode',1),keys=load('carols-keys',{});
+const S='C C# D Eb E F F# G G# A Bb B'.split(' '),F='C Db D Eb E F Gb G Ab A Bb B'.split(' ');
+const pc=r=>S.includes(r)?S.indexOf(r):F.indexOf(r);
+const name=(c,flat)=>{const[,r,q]=c.match(/^([A-G][#b]?)(.*)$/);return(flat?F:S)[(pc(r)+(keys[cur.id]||0)+12)%12]+q};
+const shift=c=>{const k=info[cur.id][0],[,r,q]=name(k).match(/^([A-G][#b]?)(.*)$/),flat=(q?[2,7,0,5,10,3]:[5,10,3,8,1]).includes(pc(r));return c.split(' ').map(x=>name(x,flat)).join(' ')};
+const open={C:'x32010',D:'xx0232',E:'022100',G:'320003',A:'x02220',Am:'x02210',Dm:'xx0231',Em:'022000',B7:'x21202',D7:'xx0212',G7:'320001',A7:'x02020',E7:'020100',C7:'x32310'};
+const shape=c=>{if(open[c])return[...open[c]].map(x=>x==='x'?-1:+x);
+  const[,r,q]=c.match(/^([A-G][#b]?)(.*)$/),e=(pc(r)+8)%12,a=(pc(r)+3)%12;
+  return a<e?({'':[-1,0,2,2,2,0],m:[-1,0,2,2,1,0],7:[-1,0,2,0,2,0]})[q].map(x=>x<0?x:x+a):({'':[0,2,2,1,0,0],m:[0,2,2,0,0,0],7:[0,2,0,1,0,0]})[q].map(x=>x+e)};
+const guitar=c=>{const f=shape(c),base=Math.max(...f)>4?Math.min(...f.filter(x=>x>0)):1;let o='';
+  for(let i=0;i<6;i++)o+=`<path d="M${18+i*11} 18v64"/>`;for(let i=0;i<5;i++)o+=`<path d="M18 ${18+i*16}h55" stroke-width="${i||base>1?1:4}"/>`;
+  f.forEach((x,i)=>{const X=18+i*11;o+=x>0?`<circle cx="${X}" cy="${10+(x-base+1)*16}" r="4.6" fill="var(--link)" stroke="none"/>`:x?`<path d="M${X-3} 6l6 6m0-6l-6 6"/>`:`<circle cx="${X}" cy="9" r="3" fill="none"/>`});
+  if(base>1)o+=`<text x="13" y="31" text-anchor="end" font-size="13" fill="var(--ink)" stroke="none">${base}</text>`;
+  return`<svg width="80" height="88" viewBox="0 0 80 88" role="img" aria-label="${c} on guitar, strings low to high: ${f.map(x=>x<0?'mute':x).join(' ')}">${o}</svg>`};
+const piano=c=>{const[,r,q]=c.match(/^([A-G][#b]?)(.*)$/),n=[0,q==='m'?3:4,7,...(q==='7'?[10]:[])].map(x=>x+pc(r)),W=[0,2,4,5,7,9,11],B=[1,3,6,8,10],bx={1:1,3:2,6:4,8:5,10:6};let o='';
+  for(let k=0;k<2;k++)W.forEach((w,i)=>o+=`<rect x="${1+(k*7+i)*12}" y="1" width="12" height="56" fill="${n.includes(w+k*12)?'#e0506a':'#fff'}" stroke="#2b0d14"/>`);
+  for(let k=0;k<2;k++)B.forEach(w=>o+=`<rect x="${1+(k*7+bx[w])*12-4}" y="1" width="8" height="34" fill="${n.includes(w+k*12)?'#e0506a':'#2b0d14'}" stroke="#2b0d14"/>`);
+  return`<svg width="170" height="58" viewBox="0 0 170 58" role="img" aria-label="${c} on piano: ${n.map(x=>F[x%12]).join(' ')}">${o}</svg>`};
+const chorded=l=>l.split(' ').reduce((a,w)=>{const p=a[a.length-1];if(p&&(p.match(/\[/g)||[]).length>(p.match(/\]/g)||[]).length)a[a.length-1]+=' '+w;else a.push(w);return a},[])
+  .map(w=>w.includes('[')?`<span class="n">${w.replace(/\[([^\]]+)\]([^\[]*)/g,(m,c,t)=>`<span class="c"><b>${shift(c)}</b>${t}</span>`)}</span>`:w).join(' ');
+const draw=()=>{const s=cur,on=mode>0;
+  $('words').innerHTML=s.st.map(v=>`<p${v.r?' class="r"':''}>${v.l.map(l=>`<span>${on?chorded(l):bare(l)}</span>`).join('')}</p>`).join('');
+  [0,1,2].forEach(i=>$('m'+i).setAttribute('aria-pressed',mode===i));
+  $('keys').hidden=$('dia').hidden=$('hint').hidden=!on;if(!on)return;
+  $('key').textContent='Key of '+shift(info[s.id][0]);
+  const used=[...new Set(s.st.flatMap(v=>v.l).join(' ').match(/\[[^\]]+\]/g).flatMap(x=>x.slice(1,-1).split(' ')))].map(shift);
+  $('dia').innerHTML=used.map(c=>`<figure><figcaption>${c}</figcaption>${mode===1?guitar(c):piano(c)}</figure>`).join('');
+  const t=info[s.id][1];$('hint').textContent=(t?`Chords fit the tune ${t}. `:'')+(s.st.some(v=>!v.r&&!v.l.join().includes('['))?'Later verses repeat the chords shown first.':'')};
+const turn=d=>{const n=((keys[cur.id]||0)+d+18)%12-6;keys[cur.id]=n;store('carols-keys',keys);draw()};
+const route=()=>{const s=songs.find(s=>'#'+s.id===location.hash);
+  if(s){if(!cur)y=scrollY;cur=s;$('t').textContent=s.title;$('by').textContent=s.by;
+    draw();
+    mark();$('home').hidden=true;$('song').hidden=false;scrollTo(0,0);$('t').focus({preventScroll:true})}
+  else if(cur){cur=null;$('song').hidden=true;$('home').hidden=false;list();scrollTo(0,y)}};
+const step=d=>{let a=shown();if(!a.includes(cur))a=songs;location.hash=a[(a.indexOf(cur)+d+a.length)%a.length].id};
+$('q').addEventListener('input',list);
+$('all').onclick=()=>{only=false;list()};$('fav').onclick=()=>{only=true;list()};
+$('list').addEventListener('click',e=>{const b=e.target.closest('.star');if(b){const id=b.dataset.id;flip(id);document.querySelector(`[data-id="${id}"]`)?.focus()}});
+$('keep').onclick=()=>{flip(cur.id);mark()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+$('less').onclick=()=>{size=Math.max(17,size-2);scale()};$('more').onclick=()=>{size=Math.min(41,size+2);scale()};
+$('copy').onclick=async()=>{let m='Copied';try{await navigator.clipboard.writeText(mode?cur.text.replace(/\[([^\]]+)\]/g,(m,c)=>`[${shift(c)}]`):bare(cur.text))}catch{m='Not allowed'}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='Copy',1500)};
+addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')location.hash='carols'});
+[0,1,2].forEach(i=>$('m'+i).onclick=()=>{mode=i;store('carols-mode',i);draw()});$('down').onclick=()=>turn(-1);$('up').onclick=()=>turn(1);
+addEventListener('hashchange',route);
+const start=d=>{if(d?.q)$('q').value=d.q;only=!!d?.only;scale();list();route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,only}));
+hot?.ready?hot.ready(start):start(hot?.data);
 }
-
-// ─── SAVE to Firebase ────────────────────────────────────────────────────────
-function save() {
-  setSyncStatus('saving');
-  set(ref(db, DB_PATH), state)
-    .then(() => setSyncStatus('connected'))
-    .catch(() => setSyncStatus('offline'));
-}
-
-// ─── LISTEN for changes (real-time sync to all devices) ──────────────────────
-function startSync() {
-  onValue(ref(db, DB_PATH), (snapshot) => {
-    const data = snapshot.val();
-    if (data) {
-      state = data;
-      state.teams  = state.teams  || [];
-      state.rounds = state.rounds || [];
-    }
-    setSyncStatus('connected');
-    renderPublicTeamList();
-    const isAdmin = window.location.search.includes('admin');
-    const authed  = sessionStorage.getItem('cornhole_authed') === '1';
-    if (isAdmin && authed) {
-      renderRegistration();
-      renderBracket();
-      renderMatches();
-      renderScoreboard();
-      updateHeaderStatus();
-    }
-  }, (error) => {
-    setSyncStatus('offline');
-    console.error('Firebase sync error:', error);
-  });
-}
-
-// ─── LOAD / SAVE ─────────────────────────────────────────────────────────────
-function load() {
-  // No-op — Firebase onValue handles loading
-}
-
-
-// ─── PASSWORD & PAGE ROUTING ──────────────────────────────────────────────────
-// Set your password here — change this before deploying!
-const ADMIN_PASSWORD = 'cornhole2026';
-
-function routePage() {
-  const isAdmin = window.location.search.includes('admin');
-  if (!isAdmin) {
-    document.getElementById('page-register').style.display = 'block';
-    document.getElementById('page-login').style.display   = 'none';
-    document.getElementById('page-admin').style.display   = 'none';
-  } else {
-    const authed = sessionStorage.getItem('cornhole_authed') === '1';
-    document.getElementById('page-register').style.display = 'none';
-    if (authed) {
-      document.getElementById('page-login').style.display = 'none';
-      document.getElementById('page-admin').style.display = 'block';
-    } else {
-      document.getElementById('page-login').style.display = 'block';
-      document.getElementById('page-admin').style.display = 'none';
-    }
-  }
-}
-
-function checkPassword() {
-  const val = document.getElementById('loginPassword').value;
-  if (val === ADMIN_PASSWORD) {
-    sessionStorage.setItem('cornhole_authed', '1');
-    document.getElementById('page-login').style.display = 'none';
-    document.getElementById('page-admin').style.display = 'block';
-    renderRegistration();
-    updateHeaderStatus();
-  } else {
-    document.getElementById('loginError').style.display = 'block';
-    document.getElementById('loginPassword').value = '';
-    document.getElementById('loginPassword').focus();
-  }
-}
-
-// ─── PUBLIC REGISTRATION ──────────────────────────────────────────────────────
-function publicRegisterTeam() {
-  const name = document.getElementById('regTeamName').value.trim();
-  const p1   = document.getElementById('regPlayer1').value.trim();
-  const p2   = document.getElementById('regPlayer2').value.trim();
-  const ph1  = document.getElementById('regPhone1').value.trim();
-  const ph2  = document.getElementById('regPhone2').value.trim();
-
-  if (!name) return toast('Please enter a team name.');
-  if (!p1 || !p2) return toast('Please enter both player names.');
-  if (state.teams.find(t => t.name.toLowerCase() === name.toLowerCase()))
-    return toast('A team with that name already exists!');
-  if (state.started)
-    return toast('Sorry — the tournament has already started.');
-
-  state.teams.push({
-    id: Date.now(),
-    name, players: [p1, p2], phones: [ph1, ph2],
-    wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0
-  });
-  save();
-
-  // Show success
-  document.getElementById('regFormCard').style.display = 'none';
-  document.getElementById('regSuccess').style.display = 'block';
-  document.getElementById('regSuccessName').textContent = name;
-}
-
-function regRegisterAnother() {
-  document.getElementById('regFormCard').style.display = 'block';
-  document.getElementById('regSuccess').style.display = 'none';
-  document.getElementById('regTeamName').value = '';
-  document.getElementById('regPlayer1').value = '';
-  document.getElementById('regPlayer2').value = '';
-  document.getElementById('regPhone1').value = '';
-  document.getElementById('regPhone2').value = '';
-}
-
-function renderPublicTeamList() {
-  const el = document.getElementById('pubTeamList');
-  if (!el) return;
-  if (!state.teams || state.teams.length === 0) {
-    el.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gray);font-size:13px;">No teams yet — be the first!</div>';
-    return;
-  }
-  el.innerHTML = state.teams.map((t, i) => `
-    <div class="team-item">
-      <div class="team-seed">${i + 1}</div>
-      <div class="team-info">
-        <div class="team-name">${esc(t.name)}</div>
-        <div class="team-players">${esc(t.players[0])} &amp; ${esc(t.players[1])}</div>
-      </div>
-    </div>
-  `).join('');
-}
-
-
-function showView(name) {
-  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
-  document.getElementById('view-' + name).classList.add('active');
-  document.querySelectorAll('nav button').forEach(b => {
-    if (b.getAttribute('onclick').includes(name)) b.classList.add('active');
-  });
-  if (name === 'scores') renderScoreboard();
-  if (name === 'matches') renderMatches();
-  if (name === 'bracket') renderBracket();
-  if (name === 'registration') renderRegistration();
-}
-
-// ─── REGISTRATION ─────────────────────────────────────────────────────────────
-function registerTeam() {
-  const name = document.getElementById('teamName').value.trim();
-  const p1 = document.getElementById('player1').value.trim();
-  const p2 = document.getElementById('player2').value.trim();
-  const ph1 = document.getElementById('phone1').value.trim();
-  const ph2 = document.getElementById('phone2').value.trim();
-
-  if (!name) return toast('Please enter a team name.');
-  if (!p1 || !p2) return toast('Please enter both player names.');
-  if (state.teams.find(t => t.name.toLowerCase() === name.toLowerCase()))
-    return toast('A team with that name already exists.');
-
-  state.teams.push({ id: Date.now(), name, players: [p1, p2], phones: [ph1, ph2], wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 });
-  save();
-  document.getElementById('teamName').value = '';
-  document.getElementById('player1').value = '';
-  document.getElementById('player2').value = '';
-  document.getElementById('phone1').value = '';
-  document.getElementById('phone2').value = '';
-  renderRegistration();
-  toast('🍁 ' + name + ' is in!');
-}
-
-function removeTeam(id) {
-  if (state.started) return toast('Cannot remove teams after tournament starts.');
-  state.teams = state.teams.filter(t => t.id !== id);
-  save();
-  renderRegistration();
-}
-
-function renderRegistration() {
-  const list = document.getElementById('teamList');
-  const startBtn = document.getElementById('startBtn');
-  const n = state.teams.length;
-
-  document.getElementById('statTeams').textContent = n;
-  const totalMatches = n >= 2 ? bracketMatchCount(n) : '—';
-  const totalRounds = n >= 2 ? Math.ceil(Math.log2(n)) : '—';
-  document.getElementById('statMatches').textContent = totalMatches === '—' ? '—' : totalMatches;
-  document.getElementById('statRounds').textContent = totalRounds;
-
-  if (n === 0) {
-    list.innerHTML = '<div style="text-align:center;padding:20px;color:var(--gray);font-size:13px;">No teams yet. Add your first team above!</div>';
-  } else {
-    list.innerHTML = state.teams.map((t, i) => {
-      const ph1 = t.phones?.[0] ? `📱 ${t.phones[0]}` : '';
-      const ph2 = t.phones?.[1] ? `📱 ${t.phones[1]}` : '';
-      return `
-      <div class="team-item">
-        <div class="team-seed">${i + 1}</div>
-        <div class="team-info">
-          <div class="team-name">${esc(t.name)}</div>
-          <div class="team-players">${esc(t.players[0])}${ph1 ? ' · ' + ph1 : ''} &nbsp;|&nbsp; ${esc(t.players[1])}${ph2 ? ' · ' + ph2 : ''}</div>
-        </div>
-        <div class="team-actions">
-          ${!state.started ? `<button class="btn btn-danger btn-sm" onclick="removeTeam(${t.id})">✕</button>` : ''}
-        </div>
-      </div>
-    `}).join('');
-  }
-
-  startBtn.disabled = n < 4 || state.started;
-  if (state.started) startBtn.textContent = '✅ Tournament Underway';
-
-  updateHeaderStatus();
-}
-
-function bracketMatchCount(n) {
-  // Single elim: n-1 matches always
-  return n - 1;
-}
-
-function addSampleTeams() {
-  if (state.started) return toast('Tournament already started.');
-  const samples = [
-    { name: 'Maple Bag Masters', players: ['Liam', 'Emma'], phones: ['5195550101', '5195550102'] },
-    { name: 'True North Tossers', players: ['Noah', 'Olivia'], phones: ['5195550103', '5195550104'] },
-    { name: 'Ottawa Snipers', players: ['William', 'Ava'], phones: ['5195550105', '5195550106'] },
-    { name: 'Beaver Launchers', players: ['James', 'Sophia'], phones: ['5195550107', '5195550108'] },
-    { name: 'Poutine Pitchers', players: ['Oliver', 'Isabella'], phones: ['5195550109', '5195550110'] },
-    { name: 'Canuck Cornholers', players: ['Elijah', 'Mia'], phones: ['5195550111', '5195550112'] },
-    { name: 'Niagara Rollers', players: ['Lucas', 'Charlotte'], phones: ['5195550113', '5195550114'] },
-    { name: 'Tundra Tossers', players: ['Mason', 'Amelia'], phones: ['5195550115', '5195550116'] },
-  ];
-  const added = samples.filter(s => !state.teams.find(t => t.name === s.name));
-  added.forEach(s => state.teams.push({ id: Date.now() + Math.random(), name: s.name, players: s.players, phones: s.phones, wins: 0, losses: 0, pointsFor: 0, pointsAgainst: 0 }));
-  save();
-  renderRegistration();
-  toast(`Added ${added.length} sample teams!`);
-}
-
-// ─── TOURNAMENT GENERATION ────────────────────────────────────────────────────
-function startTournament() {
-  if (state.teams.length < 4) return toast('Need at least 4 teams.');
-  if (state.started) return;
-
-  // Shuffle teams
-  const shuffled = [...state.teams].sort(() => Math.random() - 0.5);
-  state.rounds = [];
-
-  // Pad to next power of 2 with byes
-  const size = nextPow2(shuffled.length);
-  const bracket = [...shuffled];
-  while (bracket.length < size) bracket.push(null); // null = BYE
-
-  // Round 1 matches
-  const r1 = [];
-  for (let i = 0; i < bracket.length; i += 2) {
-    const match = createMatch(bracket[i], bracket[i + 1], 1, r1.length + 1);
-    // Auto-advance byes
-    if (!bracket[i]) { match.winnerId = bracket[i + 1].id; match.scoreA = 0; match.scoreB = 21; match.status = 'bye'; }
-    if (!bracket[i + 1]) { match.winnerId = bracket[i].id; match.scoreA = 21; match.scoreB = 0; match.status = 'bye'; }
-    r1.push(match);
-  }
-  state.rounds.push(r1);
-
-  // Generate subsequent round placeholders
-  let prevRound = r1;
-  let roundNum = 2;
-  while (prevRound.length > 1) {
-    const nextRound = [];
-    for (let i = 0; i < prevRound.length; i += 2) {
-      const m = createMatch(null, null, roundNum, nextRound.length + 1);
-      m.feedsFrom = [prevRound[i].id, prevRound[i + 1].id];
-      nextRound.push(m);
-    }
-    state.rounds.push(nextRound);
-    prevRound = nextRound;
-    roundNum++;
-  }
-
-  // Advance any bye matches
-  advanceByes();
-
-  state.started = true;
-  save();
-  renderRegistration();
-  toast('🍁 Tournament started! Good luck!');
-  showView('bracket');
-}
-
-function createMatch(teamA, teamB, round, num) {
-  return {
-    id: `r${round}m${num}`,
-    round,
-    num,
-    teamAId: teamA ? teamA.id : null,
-    teamBId: teamB ? teamB.id : null,
-    scoreA: null,
-    scoreB: null,
-    winnerId: null,
-    status: 'pending', // pending | active | done | bye
-    feedsFrom: null,
-  };
-}
-
-function nextPow2(n) {
-  let p = 1;
-  while (p < n) p *= 2;
-  return p;
-}
-
-function advanceByes() {
-  // Propagate bye winners into next round slots
-  for (let ri = 0; ri < state.rounds.length - 1; ri++) {
-    const round = state.rounds[ri];
-    const nextRound = state.rounds[ri + 1];
-    for (let mi = 0; mi < round.length; mi += 2) {
-      const mA = round[mi];
-      const mB = round[mi + 1];
-      const next = nextRound[Math.floor(mi / 2)];
-      if (mA && mA.winnerId && !next.teamAId) next.teamAId = mA.winnerId;
-      if (mB && mB.winnerId && !next.teamBId) next.teamBId = mB.winnerId;
-      // If both are byes, advance
-      if (next.teamAId && next.teamBId) {
-        // Auto-resolve if one is a bye
-      }
-    }
-  }
-}
-
-// ─── TEAM LOOKUP ──────────────────────────────────────────────────────────────
-function getTeam(id) { return state.teams.find(t => t.id == id); }
-function teamName(id) { const t = getTeam(id); return t ? t.name : (id ? '?' : 'TBD'); }
-
-// ─── MATCH SCORING ────────────────────────────────────────────────────────────
-// modalGame holds live state for the scoring modal
-let modalGame = {
-  matchId: null,
-  nameA: '', nameB: '',
-  totalA: 0, totalB: 0,
-  rounds: [],          // [{holesA, boardsA, holesB, boardsB, ptA, ptB}]
-  curHolesA: 0, curBoardsA: 0,
-  curHolesB: 0, curBoardsB: 0,
-};
-
-function openScoreModal(matchId) {
-  const match = findMatch(matchId);
-  if (!match) return;
-  if (!match.teamAId || !match.teamBId) return toast('Waiting for both teams to be determined.');
-  if (match.status === 'bye') return;
-
-  const tA = teamName(match.teamAId);
-  const tB = teamName(match.teamBId);
-
-  // Restore saved rounds if re-opening
-  modalGame = {
-    matchId,
-    nameA: tA, nameB: tB,
-    totalA: match.liveA || 0,
-    totalB: match.liveB || 0,
-    rounds: match.liveRounds ? JSON.parse(JSON.stringify(match.liveRounds)) : [],
-    curHolesA: 0, curBoardsA: 0,
-    curHolesB: 0, curBoardsB: 0,
-  };
-
-  document.getElementById('modalTitle').textContent = `Match ${match.num} · Round ${match.round}`;
-  document.getElementById('modalSubtitle').textContent = `${tA}  vs  ${tB}  ·  First to 21`;
-  document.getElementById('totalNameA').textContent = tA;
-  document.getElementById('totalNameB').textContent = tB;
-
-  refreshScoreModal();
-  document.getElementById('scoreModal').classList.add('open');
-}
-
-function renderBagEntry(side, holes, boards, name) {
-  const ptVal = holes * 3 + boards * 1;
-  return `
-    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-      <div style="font-weight:700;font-size:13px;min-width:90px;flex-shrink:0;">${esc(name)}</div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span style="font-size:11px;color:var(--gray);">🕳 Holes</span>
-        <button class="stepper-btn" style="width:30px;height:30px;font-size:16px;" onclick="adjustBag('${side}','holes',-1)">−</button>
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;min-width:22px;text-align:center;">${holes}</span>
-        <button class="stepper-btn" style="width:30px;height:30px;font-size:16px;" onclick="adjustBag('${side}','holes',1)">+</button>
-      </div>
-      <div style="display:flex;align-items:center;gap:6px;">
-        <span style="font-size:11px;color:var(--gray);">📋 Board</span>
-        <button class="stepper-btn" style="width:30px;height:30px;font-size:16px;" onclick="adjustBag('${side}','boards',-1)">−</button>
-        <span style="font-family:'Bebas Neue',sans-serif;font-size:24px;min-width:22px;text-align:center;">${boards}</span>
-        <button class="stepper-btn" style="width:30px;height:30px;font-size:16px;" onclick="adjustBag('${side}','boards',1)">+</button>
-      </div>
-      <div style="font-family:'Bebas Neue',sans-serif;font-size:20px;color:var(--red);min-width:36px;">+${ptVal}</div>
-    </div>
-  `;
-}
-
-function adjustBag(side, type, delta) {
-  const maxBags = 4;
-  if (side === 'a') {
-    if (type === 'holes') modalGame.curHolesA = Math.min(maxBags, Math.max(0, modalGame.curHolesA + delta));
-    else modalGame.curBoardsA = Math.min(maxBags - modalGame.curHolesA, Math.max(0, modalGame.curBoardsA + delta));
-  } else {
-    if (type === 'holes') modalGame.curHolesB = Math.min(maxBags, Math.max(0, modalGame.curHolesB + delta));
-    else modalGame.curBoardsB = Math.min(maxBags - modalGame.curHolesB, Math.max(0, modalGame.curBoardsB + delta));
-  }
-  refreshScoreModal();
-}
-
-function refreshScoreModal() {
-  // Totals
-  document.getElementById('totalScoreA').textContent = modalGame.totalA;
-  document.getElementById('totalScoreB').textContent = modalGame.totalB;
-
-  // Highlight leader
-  const tA = document.getElementById('totalA');
-  const tB = document.getElementById('totalB');
-  tA.style.borderColor = modalGame.totalA > modalGame.totalB ? 'var(--green-win)' : 'var(--gray-light)';
-  tB.style.borderColor = modalGame.totalB > modalGame.totalA ? 'var(--green-win)' : 'var(--gray-light)';
-  document.getElementById('totalScoreA').style.color = modalGame.totalA > modalGame.totalB ? 'var(--green-win)' : 'var(--black)';
-  document.getElementById('totalScoreB').style.color = modalGame.totalB > modalGame.totalA ? 'var(--green-win)' : 'var(--black)';
-
-  // Win indicator
-  const winEl = document.getElementById('winIndicator');
-  const saveBtn = document.getElementById('saveMatchBtn');
-  const commitBtn = document.getElementById('commitBtn');
-  const winner = modalGame.totalA >= 21 ? modalGame.nameA : modalGame.totalB >= 21 ? modalGame.nameB : null;
-  if (winner) {
-    winEl.style.display = 'block';
-    winEl.textContent = `🏆 ${winner} wins!`;
-    commitBtn.style.display = 'none';
-    saveBtn.style.display = 'block';
-  } else {
-    winEl.style.display = 'none';
-    commitBtn.style.display = 'flex';
-    saveBtn.style.display = 'none';
-  }
-
-  // Round number
-  document.getElementById('roundNum').textContent = modalGame.rounds.length + 1;
-
-  // Bag entry
-  document.getElementById('roundTeamA').innerHTML = renderBagEntry('a', modalGame.curHolesA, modalGame.curBoardsA, modalGame.nameA);
-  document.getElementById('roundTeamB').innerHTML = renderBagEntry('b', modalGame.curHolesB, modalGame.curBoardsB, modalGame.nameB);
-
-  // Round entry visibility
-  document.getElementById('roundEntry').style.display = winner ? 'none' : 'block';
-
-  // Undo button
-  document.getElementById('undoBtn').style.display = modalGame.rounds.length > 0 ? 'inline-flex' : 'none';
-
-  // Round log
-  const log = document.getElementById('roundLog');
-  if (modalGame.rounds.length === 0) {
-    log.innerHTML = '<div style="font-size:12px;color:var(--gray);text-align:center;padding:8px 0;">No rounds yet</div>';
-  } else {
-    log.innerHTML = `
-      <table style="width:100%;border-collapse:collapse;font-size:12px;">
-        <thead>
-          <tr style="background:var(--off-white);">
-            <th style="padding:5px 8px;text-align:left;color:var(--gray);font-weight:600;">#</th>
-            <th style="padding:5px 8px;text-align:center;color:var(--gray);font-weight:600;">🕳/📋</th>
-            <th style="padding:5px 8px;text-align:center;font-weight:700;color:var(--red);">${esc(modalGame.nameA)}</th>
-            <th style="padding:5px 8px;text-align:center;font-weight:700;color:var(--red);">${esc(modalGame.nameB)}</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${modalGame.rounds.map((r, i) => `
-            <tr style="border-bottom:1px solid var(--gray-light);">
-              <td style="padding:5px 8px;color:var(--gray);">${i + 1}</td>
-              <td style="padding:5px 8px;text-align:center;color:var(--gray);font-size:11px;">${r.holesA}🕳${r.boardsA}📋 / ${r.holesB}🕳${r.boardsB}📋</td>
-              <td style="padding:5px 8px;text-align:center;font-weight:700;color:${r.ptA > r.ptB ? 'var(--green-win)' : 'inherit'};">+${r.ptA}</td>
-              <td style="padding:5px 8px;text-align:center;font-weight:700;color:${r.ptB > r.ptA ? 'var(--green-win)' : 'inherit'};">+${r.ptB}</td>
-            </tr>
-          `).join('')}
-        </tbody>
-      </table>
-    `;
-    // Scroll log to bottom
-    log.scrollTop = log.scrollHeight;
-  }
-}
-
-function commitRound() {
-  const ptA = modalGame.curHolesA * 3 + modalGame.curBoardsA * 1;
-  const ptB = modalGame.curHolesB * 3 + modalGame.curBoardsB * 1;
-
-  modalGame.rounds.push({
-    holesA: modalGame.curHolesA, boardsA: modalGame.curBoardsA,
-    holesB: modalGame.curHolesB, boardsB: modalGame.curBoardsB,
-    ptA, ptB
-  });
-  modalGame.totalA += ptA;
-  modalGame.totalB += ptB;
-
-  // Save live progress to match
-  const match = findMatch(modalGame.matchId);
-  if (match) {
-    match.liveA = modalGame.totalA;
-    match.liveB = modalGame.totalB;
-    match.liveRounds = JSON.parse(JSON.stringify(modalGame.rounds));
-    save();
-  }
-
-  // Reset current round inputs
-  modalGame.curHolesA = 0; modalGame.curBoardsA = 0;
-  modalGame.curHolesB = 0; modalGame.curBoardsB = 0;
-
-  refreshScoreModal();
-}
-
-function undoRound() {
-  if (modalGame.rounds.length === 0) return;
-  const last = modalGame.rounds.pop();
-  modalGame.totalA -= last.ptA;
-  modalGame.totalB -= last.ptB;
-
-  const match = findMatch(modalGame.matchId);
-  if (match) {
-    match.liveA = modalGame.totalA;
-    match.liveB = modalGame.totalB;
-    match.liveRounds = JSON.parse(JSON.stringify(modalGame.rounds));
-    save();
-  }
-  refreshScoreModal();
-}
-
-function saveScore() {
-  const match = findMatch(modalGame.matchId);
-  if (!match) return;
-
-  const sA = modalGame.totalA;
-  const sB = modalGame.totalB;
-
-  if (sA === sB) return toast('Scores are tied — keep playing!');
-  if (sA < 21 && sB < 21) return toast('Nobody has reached 21 yet.');
-
-  const prevWinnerId = match.winnerId;
-
-  // Undo previous stats if re-scoring
-  const tA = getTeam(match.teamAId);
-  const tB = getTeam(match.teamBId);
-  if (prevWinnerId && tA && tB) {
-    const prevWinner = prevWinnerId === match.teamAId ? tA : tB;
-    const prevLoser  = prevWinnerId === match.teamAId ? tB : tA;
-    prevWinner.wins    = Math.max(0, prevWinner.wins - 1);
-    prevWinner.pointsFor -= (prevWinnerId === match.teamAId ? (match.scoreA||0) : (match.scoreB||0));
-    prevLoser.losses   = Math.max(0, prevLoser.losses - 1);
-    prevLoser.pointsFor -= (prevWinnerId === match.teamAId ? (match.scoreB||0) : (match.scoreA||0));
-  }
-
-  match.scoreA = sA;
-  match.scoreB = sB;
-  match.liveRounds = JSON.parse(JSON.stringify(modalGame.rounds));
-  match.liveA = sA;
-  match.liveB = sB;
-  match.winnerId = sA > sB ? match.teamAId : match.teamBId;
-  match.status = 'done';
-
-  if (tA && tB) {
-    if (sA > sB) {
-      tA.wins++; tA.pointsFor += sA; tA.pointsAgainst += sB;
-      tB.losses++; tB.pointsFor += sB; tB.pointsAgainst += sA;
-    } else {
-      tB.wins++; tB.pointsFor += sB; tB.pointsAgainst += sA;
-      tA.losses++; tA.pointsFor += sA; tA.pointsAgainst += sB;
-    }
-  }
-
-  advanceWinner(match);
-
-  const finalRound = state.rounds[state.rounds.length - 1];
-  if (finalRound && finalRound.length === 1 && finalRound[0].winnerId) {
-    state.champion = finalRound[0].winnerId;
-  }
-
-  save();
-  closeModal();
-  toast('🎯 Match result saved!');
-  renderBracket();
-  updateHeaderStatus();
-}
-
-function advanceWinner(match) {
-  // Find next match that feedsFrom this match
-  for (const round of state.rounds) {
-    for (const m of round) {
-      if (m.feedsFrom && m.feedsFrom.includes(match.id)) {
-        const slot = m.feedsFrom[0] === match.id ? 'A' : 'B';
-        if (slot === 'A') m.teamAId = match.winnerId;
-        else m.teamBId = match.winnerId;
-      }
-    }
-  }
-}
-
-function closeModal() {
-  document.getElementById('scoreModal').classList.remove('open');
-  modalGame.matchId = null;
-}
-
-function findMatch(id) {
-  for (const round of state.rounds) {
-    for (const m of round) {
-      if (m.id === id) return m;
-    }
-  }
-  return null;
-}
-
-// ─── SMS NOTIFICATIONS ────────────────────────────────────────────────────────
-function cleanPhone(raw) {
-  // Strip everything except digits
-  return (raw || '').replace(/\D/g, '');
-}
-
-function buildSmsMessage(team, opponent, matchNum, round) {
-  const roundLabel = round === state.rounds.length ? 'the Final' :
-    round === state.rounds.length - 1 && state.rounds[round - 1]?.length === 2 ? 'the Semifinals' :
-    `Round ${round}`;
-  return `🍁 Hey ${team.players[0]} & ${team.players[1]}! You're up next in ${roundLabel} (Match ${matchNum}) — ${team.name} vs ${opponent.name}. Head to the board now. Good luck! 🎯`;
-}
-
-function notifyTeam(teamId, opponentId, matchNum, round, playerIndex) {
-  const team = getTeam(teamId);
-  const opponent = getTeam(opponentId);
-  if (!team || !opponent) return toast('Team not found.');
-
-  const phone = cleanPhone(team.phones?.[playerIndex]);
-  if (!phone) return toast(`No phone number for ${team.players[playerIndex]}. Add one in Registration.`);
-
-  const msg = buildSmsMessage(team, opponent, matchNum, round);
-  const smsUrl = `sms:${phone}${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`;
-  window.open(smsUrl, '_self');
-}
-
-function notifyMatch(matchId) {
-  const match = findMatch(matchId);
-  if (!match || !match.teamAId || !match.teamBId) return toast('Both teams must be set before notifying.');
-
-  const tA = getTeam(match.teamAId);
-  const tB = getTeam(match.teamBId);
-
-  // Build a panel to let the director pick who to text
-  const phones = [];
-  if (tA) {
-    tA.phones?.forEach((ph, i) => { if (ph) phones.push({ teamId: tA.id, oppId: tB.id, name: `${tA.players[i]} (${tA.name})`, phone: ph, idx: i, matchNum: match.num, round: match.round }); });
-  }
-  if (tB) {
-    tB.phones?.forEach((ph, i) => { if (ph) phones.push({ teamId: tB.id, oppId: tA.id, name: `${tB.players[i]} (${tB.name})`, phone: ph, idx: i, matchNum: match.num, round: match.round }); });
-  }
-
-  if (phones.length === 0) return toast('No phone numbers on file for either team. Add them in Registration.');
-
-  // Show notify modal
-  document.getElementById('notifyMatchLabel').textContent = `Match ${match.num} — ${tA?.name || 'TBD'} vs ${tB?.name || 'TBD'}`;
-  const list = document.getElementById('notifyPhoneList');
-  list.innerHTML = phones.map((p, i) => `
-    <div style="display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--gray-light);">
-      <div>
-        <div style="font-weight:700;font-size:14px;">${esc(p.name)}</div>
-        <div style="font-size:12px;color:var(--gray);">📱 ${esc(p.phone)}</div>
-      </div>
-      <button class="btn btn-primary btn-sm" onclick="sendNotify(${i}, notifyPhoneData)">
-        💬 Text
-      </button>
-    </div>
-  `).join('');
-
-  // Store data for onclick use
-  window.notifyPhoneData = phones;
-  document.getElementById('notifyModal').classList.add('open');
-}
-
-function sendNotify(index, phones) {
-  const p = phones[index];
-  const phone = cleanPhone(p.phone);
-  if (!phone) return toast('Invalid phone number.');
-  const team = getTeam(p.teamId);
-  const opp = getTeam(p.oppId);
-  const msg = buildSmsMessage(team, opp, p.matchNum, p.round);
-  const smsUrl = `sms:${phone}${/iPhone|iPad|iPod/i.test(navigator.userAgent) ? '&' : '?'}body=${encodeURIComponent(msg)}`;
-  window.open(smsUrl, '_self');
-}
-
-function notifyBothTeams(matchId) {
-  notifyMatch(matchId);
-}
-
-function closeNotifyModal() {
-  document.getElementById('notifyModal').classList.remove('open');
-}
-
-// ─── RENDER BRACKET ───────────────────────────────────────────────────────────
-function renderBracket() {
-  const grid = document.getElementById('bracketGrid');
-  const empty = document.getElementById('bracketEmpty');
-  const banner = document.getElementById('championBanner');
-
-  if (!state.started || state.rounds.length === 0) {
-    grid.style.display = 'none';
-    empty.style.display = 'block';
-    banner.style.display = 'none';
-    return;
-  }
-
-  empty.style.display = 'none';
-  grid.style.display = 'flex';
-
-  const roundNames = ['Round of ' + (state.rounds[0].length * 2), 'Quarterfinals', 'Semifinals', 'Final', 'Champion'];
-  const labels = [];
-  for (let i = 0; i < state.rounds.length; i++) {
-    const n = state.rounds[i].length;
-    if (n === 1) labels.push('🏆 Final');
-    else if (n === 2) labels.push('Semifinals');
-    else if (n === 4) labels.push('Quarterfinals');
-    else labels.push('Round ' + (i + 1));
-  }
-
-  grid.innerHTML = state.rounds.map((round, ri) => `
-    <div class="bracket-round">
-      <div class="bracket-round-title">${labels[ri]}</div>
-      ${round.filter(m => m.status !== 'bye').map(m => {
-        const tA = m.teamAId ? teamName(m.teamAId) : 'TBD';
-        const tB = m.teamBId ? teamName(m.teamBId) : 'TBD';
-        const done = m.status === 'done';
-        return `
-          <div class="bracket-match ${done ? 'done' : ''}" onclick="openScoreModal('${m.id}')">
-            <div class="bracket-team ${done && m.winnerId === m.teamAId ? 'winner' : ''}">
-              <span>${esc(tA)}</span>
-              <span class="bracket-team-score">${m.scoreA !== null ? m.scoreA : ''}</span>
-            </div>
-            <div class="bracket-team ${done && m.winnerId === m.teamBId ? 'winner' : ''}">
-              <span>${esc(tB)}</span>
-              <span class="bracket-team-score">${m.scoreB !== null ? m.scoreB : ''}</span>
-            </div>
-          </div>
-        `;
-      }).join('')}
-    </div>
-  `).join('');
-
-  if (state.champion) {
-    const champ = getTeam(state.champion);
-    if (champ) {
-      banner.style.display = 'block';
-      banner.innerHTML = `
-        <div class="champion-banner">
-          <div class="champion-trophy">🏆</div>
-          <h2>Canada Day Champion</h2>
-          <div class="champion-name">${esc(champ.name)}</div>
-          <div style="color:rgba(255,255,255,0.75);font-size:13px;margin-top:8px;">${esc(champ.players[0])} &amp; ${esc(champ.players[1])}</div>
-          <div style="margin-top:12px;font-size:22px;">🍁🎉🍁</div>
-        </div>
-      `;
-    }
-  } else {
-    banner.style.display = 'none';
-  }
-}
-
-// ─── RENDER MATCHES ───────────────────────────────────────────────────────────
-function renderMatches() {
-  const container = document.getElementById('matchList');
-  if (!state.started || state.rounds.length === 0) {
-    container.innerHTML = `<div class="empty-state"><div class="empty-icon">🎯</div><h3>No matches scheduled</h3><p>Start the tournament to generate matches.</p></div>`;
-    return;
-  }
-
-  const roundLabels = (ri, n) => {
-    if (n === 1) return '🏆 Final';
-    if (n === 2) return 'Semifinals';
-    if (n === 4) return 'Quarterfinals';
-    return 'Round ' + (ri + 1);
-  };
-
-  container.innerHTML = state.rounds.map((round, ri) => {
-    const nonBye = round.filter(m => m.status !== 'bye');
-    if (nonBye.length === 0) return '';
-    return `
-      <div class="round-label">${roundLabels(ri, nonBye.length)}</div>
-      ${nonBye.map(m => renderMatchCard(m)).join('')}
-    `;
-  }).join('');
-}
-
-function renderMatchCard(m) {
-  const tA = m.teamAId ? teamName(m.teamAId) : 'TBD';
-  const tB = m.teamBId ? teamName(m.teamBId) : 'TBD';
-  const done = m.status === 'done';
-  const pending = !m.teamAId || !m.teamBId;
-
-  const statusLabel = done ? '<span class="match-status status-done">✓ Final</span>'
-    : pending ? '<span class="match-status status-pending">Waiting</span>'
-    : '<span class="match-status status-active">Ready</span>';
-
-  const wonA = done && m.winnerId === m.teamAId;
-  const wonB = done && m.winnerId === m.teamBId;
-
-  return `
-    <div class="match-card ${done ? 'complete' : (!pending ? 'active' : '')}">
-      <div class="match-header">
-        <span class="match-num">Match ${m.num} · Round ${m.round}</span>
-        ${statusLabel}
-      </div>
-      <div class="match-body">
-        <div class="match-team ${wonA ? 'winner' : ''}">
-          <div class="match-team-name">${esc(tA)}</div>
-          ${m.teamAId ? `<div style="font-size:11px;color:var(--gray)">${esc(getTeam(m.teamAId)?.players?.join(' & ') || '')}</div>` : ''}
-          <div class="match-score-box ${wonA ? 'winner-score' : ''}" onclick="openScoreModal('${m.id}')">
-            ${m.scoreA !== null ? m.scoreA : '—'}
-          </div>
-        </div>
-        <div class="match-vs">VS</div>
-        <div class="match-team ${wonB ? 'winner' : ''}">
-          <div class="match-team-name">${esc(tB)}</div>
-          ${m.teamBId ? `<div style="font-size:11px;color:var(--gray)">${esc(getTeam(m.teamBId)?.players?.join(' & ') || '')}</div>` : ''}
-          <div class="match-score-box ${wonB ? 'winner-score' : ''}" onclick="openScoreModal('${m.id}')">
-            ${m.scoreB !== null ? m.scoreB : '—'}
-          </div>
-        </div>
-      </div>
-      ${!pending ? `
-        <div style="padding:10px 14px;border-top:1px solid var(--gray-light);display:flex;gap:8px;justify-content:center;flex-wrap:wrap;">
-          <button class="btn btn-sm ${done ? 'btn-secondary' : 'btn-primary'}" onclick="openScoreModal('${m.id}')">
-            ${done ? '✏️ Edit Score' : '🎯 Enter Score'}
-          </button>
-          <button class="btn btn-sm" style="background:#E0F2FE;color:#0369A1;" onclick="notifyMatch('${m.id}')">
-            💬 Notify Teams
-          </button>
-        </div>
-      ` : ''}
-    </div>
-  `;
-}
-
-// ─── SCOREBOARD ───────────────────────────────────────────────────────────────
-function renderScoreboard() {
-  const container = document.getElementById('scoreboardContent');
-
-  const played = state.teams.filter(t => t.wins + t.losses > 0);
-  if (played.length === 0) {
-    container.innerHTML = `<div class="empty-state"><div class="empty-icon">📊</div><h3>No results yet</h3><p>Complete some matches to see standings.</p></div>`;
-    return;
-  }
-
-  const sorted = [...state.teams].sort((a, b) => {
-    if (b.wins !== a.wins) return b.wins - a.wins;
-    const pdA = a.pointsFor - a.pointsAgainst;
-    const pdB = b.pointsFor - b.pointsAgainst;
-    return pdB - pdA;
-  });
-
-  const champHtml = state.champion ? `
-    <div class="champion-banner" style="margin-bottom:20px;">
-      <div class="champion-trophy">🏆</div>
-      <h2 style="font-size:14px;">Canada Day Champion</h2>
-      <div class="champion-name" style="font-size:36px;">${esc(teamName(state.champion))}</div>
-    </div>
-  ` : '';
-
-  container.innerHTML = champHtml + `
-    <div class="card" style="padding:0;overflow:hidden;">
-      <table class="standings-table">
-        <thead>
-          <tr>
-            <th style="width:40px;">#</th>
-            <th>Team</th>
-            <th style="text-align:center;">W</th>
-            <th style="text-align:center;">L</th>
-            <th style="text-align:center;">PF</th>
-            <th style="text-align:center;">PA</th>
-            <th style="text-align:center;">+/-</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${sorted.map((t, i) => {
-            const rankClass = i === 0 ? 'rank-1' : i === 1 ? 'rank-2' : i === 2 ? 'rank-3' : 'rank-other';
-            const pd = t.pointsFor - t.pointsAgainst;
-            const champIcon = state.champion === t.id ? ' 🏆' : '';
-            return `
-              <tr>
-                <td><span class="rank-badge ${rankClass}">${i + 1}</span></td>
-                <td>
-                  <div style="font-weight:700;">${esc(t.name)}${champIcon}</div>
-                  <div style="font-size:11px;color:var(--gray);">${esc(t.players.join(' & '))}</div>
-                </td>
-                <td style="text-align:center;font-weight:700;color:var(--green-win);">${t.wins}</td>
-                <td style="text-align:center;color:var(--gray);">${t.losses}</td>
-                <td style="text-align:center;">${t.pointsFor}</td>
-                <td style="text-align:center;">${t.pointsAgainst}</td>
-                <td style="text-align:center;font-weight:600;color:${pd >= 0 ? 'var(--green-win)' : 'var(--red)'};">${pd >= 0 ? '+' : ''}${pd}</td>
-              </tr>
-            `;
-          }).join('')}
-        </tbody>
-      </table>
-    </div>
-  `;
-}
-
-// ─── HEADER STATUS ────────────────────────────────────────────────────────────
-function updateHeaderStatus() {
-  const el = document.getElementById('headerStatus');
-  if (!state.started) { el.textContent = 'Registration Open'; return; }
-  if (state.champion) { el.textContent = '🏆 Complete'; return; }
-
-  let pending = 0, done = 0;
-  for (const r of state.rounds) for (const m of r) {
-    if (m.status === 'bye') continue;
-    if (m.status === 'done') done++; else pending++;
-  }
-  el.textContent = `${done} done · ${pending} to go`;
-}
-
-// ─── RESET ────────────────────────────────────────────────────────────────────
-function resetAll() {
-  if (!confirm('Reset everything? This will delete all teams and match data for ALL devices.')) return;
-  state = { teams: [], rounds: [], started: false, champion: null };
-  save();
-  toast('Everything reset.');
-}
-
-// ─── UTILITY ─────────────────────────────────────────────────────────────────
-function esc(str) {
-  if (!str) return '';
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-}
-
-function toast(msg) {
-  const el = document.getElementById('toast');
-  el.textContent = msg;
-  el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 2800);
-}
-
-// Click outside modal to close
-document.getElementById('scoreModal').addEventListener('click', function(e) {
-  if (e.target === this) closeModal();
-});
-document.getElementById('notifyModal').addEventListener('click', function(e) {
-  if (e.target === this) closeNotifyModal();
-});
-
-// ─── INIT ─────────────────────────────────────────────────────────────────────
-routePage();
-startSync();
-</script>
-</body>
-</html>
+</script></body></html>
