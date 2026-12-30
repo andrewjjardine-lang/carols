@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas carol book</title>
-<meta name="claude:search" content="A Christmas carol songbook with the words and guitar or piano chords to 32 traditional carols, songs and a poem. Search by title or any remembered line, open a carol in large type, see chord shapes, change the key and text size, step to the next one, copy the words and save favourites as a singing list. Cranberry sky over a snowy village church. Also: carol lyrics app, hymn sheet, sing-along book.">
+<meta name="claude:search" content="A Christmas carol songbook with the words and guitar or piano chords to 33 traditional carols, songs and a poem. Search by title or any remembered line, open a carol in large type, see chord shapes, change the key and text size, step to the next one, copy the words and save favourites as a singing list. A More to sing list opens YouTube karaoke searches for modern songs. Cranberry sky over a snowy village church. Also: carol lyrics app, hymn sheet, sing-along book.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#260a12);--ink:light-dark(#2b0d14,#fbeef0);--soft:light-dark(#74505a,#d3aab3);--line:light-dark(#ecd9dd,#4b1f2b);--red:#a3162e;--link:light-dark(#a3162e,#ff9aa8);--tree:light-dark(#1f5c43,#12382b);--far:light-dark(#f3cfd3,#4a1522)}
@@ -24,7 +24,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;ba
 .find .w{display:flex;gap:10px;flex-wrap:wrap}
 #q{flex:1 1 220px;height:48px;border:2px solid var(--link);border-radius:24px;background:var(--bg);padding:0 18px}
 #q::placeholder{color:var(--soft);opacity:1}
-.tabs{display:flex;gap:6px}.tabs button{padding:0 16px;border-radius:24px;border:2px solid var(--line);min-height:48px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{padding:0 16px;border-radius:24px;border:2px solid var(--line);min-height:48px}
 .tabs [aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 #list{list-style:none;margin:0 auto;padding-block:6px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));column-gap:40px}
 #list li{display:flex;align-items:center;border-bottom:1px solid var(--line)}
@@ -50,7 +50,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;ba
 <path d="M0 222Q160 188 330 214T610 212T800 216V261H0z" fill="var(--bg)"/>
 </svg></header>
 <div class="find"><div class="w"><input id="q" type="search" placeholder="Title or a line you remember" aria-label="Search carols" autocomplete="off">
-<div class="tabs"><button id="all" aria-pressed="true">All</button><button id="fam" aria-pressed="false">Family</button><button id="fav" aria-pressed="false">Saved</button></div></div></div>
+<div class="tabs"><button id="all" aria-pressed="true">All</button><button id="fam" aria-pressed="false">Family</button><button id="fav" aria-pressed="false">Saved</button><button id="yt" aria-pressed="false">More to sing</button></div></div></div>
 <ul id="list" class="w"></ul><p id="none" class="w" hidden></p>
 </main>
 <article id="song" hidden>
@@ -1146,27 +1146,69 @@ And giving a nod, up the chimney he rose;
 He sprang to his sleigh, to his team gave a whistle,
 And away they all flew like the down of a thistle.
 But I heard him exclaim, ere he drove out of sight,
-"Happy Christmas to all, and to all a good-night!"`;
+"Happy Christmas to all, and to all a good-night!"
+===
+Auld Lang Syne|Robert Burns, 1788, from an older Scots song. For New Year's Eve
+Should [G]auld acquaintance [D7]be forgot,
+And [G]never brought to [C]mind?
+Should [G]auld acquaintance [D7]be forgot,
+And [C]auld [D7]lang [G]syne?
+
+*For [G]auld lang [D7]syne, my dear,
+For [G]auld lang [C]syne,
+We'll [G]tak a cup o' [D7]kindness yet,
+For [C]auld [D7]lang [G]syne.
+
+And surely ye'll be your pint-stowp,
+And surely I'll be mine;
+And we'll tak a cup o' kindness yet,
+For auld lang syne.
+
+@
+
+We twa hae run about the braes,
+And pu'd the gowans fine;
+But we've wander'd mony a weary fit
+Sin' auld lang syne.
+
+@
+
+We twa hae paidl'd in the burn
+Frae morning sun till dine;
+But seas between us braid hae roar'd
+Sin' auld lang syne.
+
+@
+
+And there's a hand, my trusty fiere,
+And gie's a hand o' thine;
+And we'll tak a right gude-willie waught
+For auld lang syne.
+
+@`;
 const day='first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth'.split(' ');
 const gift=['A partridge in a pear tree.','Two turtle doves,','Three French hens,','Four calling birds,','Five gold rings,','Six geese a-laying,','Seven swans a-swimming,','Eight maids a-milking,','Nine ladies dancing,','Ten lords a-leaping,','Eleven pipers piping,','Twelve drummers drumming,'];
 const twelve=day.map((d,i)=>[`On the [G]${d} day of Christmas my [D7]true love sent to [G]me`,...gift.slice(0,i+1).map((g,k)=>k===0?(i?'And a':'A')+' [G]partridge [C]in a [D7]pear [G]tree.':k===4?'[G]Five [A7]gold [D]rings,':(i>3&&k===3?'[G]':i>3&&k===2?'[C]':'[D7]')+g).reverse()].join('\n')).join('\n\n');
 // id: [key, tune name if several are in use]; empty means no chords
-const info={"silent-night":["C",""],"o-come-all-ye-faithful":["G",""],"joy-to-the-world":["D",""],"hark-the-herald-angels-sing":["G",""],"o-holy-night":["C",""],"the-first-noel":["D",""],"away-in-a-manger":["G","Mueller"],"god-rest-ye-merry-gentlemen":["Em",""],"o-little-town-of-bethlehem":["G","St. Louis"],"angels-we-have-heard-on-high":["G","Gloria"],"what-child-is-this":["Em","Greensleeves"],"we-three-kings":["Em",""],"it-came-upon-the-midnight-clear":["G","Carol"],"o-come-o-come-emmanuel":["Em",""],"good-king-wenceslas":["G",""],"deck-the-halls":["D",""],"jingle-bells":["G",""],"angels-from-the-realms-of-glory":["G","Regent Square"],"once-in-royal-davids-city":["G","Irby"],"in-the-bleak-midwinter":["G","Cranham"],"the-holly-and-the-ivy":["G",""],"i-saw-three-ships":["G",""],"the-twelve-days-of-christmas":["G",""],"while-shepherds-watched-their-flocks":["G","Winchester Old"],"i-heard-the-bells-on-christmas-day":["G","Waltham"],"up-on-the-housetop":["G",""],"jolly-old-saint-nicholas":["G",""],"the-friendly-beasts":["G","Orientis Partibus"],"good-christian-men-rejoice":["G","In dulci jubilo"],"ding-dong-merrily-on-high":["G",""],"christmas-is-coming":[],"twas-the-night-before-christmas":[]};
-const family="jingle-bells deck-the-halls away-in-a-manger the-twelve-days-of-christmas up-on-the-housetop jolly-old-saint-nicholas the-friendly-beasts ding-dong-merrily-on-high christmas-is-coming twas-the-night-before-christmas".split(" ");
+const info={"silent-night":["C",""],"o-come-all-ye-faithful":["G",""],"joy-to-the-world":["D",""],"hark-the-herald-angels-sing":["G",""],"o-holy-night":["C",""],"the-first-noel":["D",""],"away-in-a-manger":["G","Mueller"],"god-rest-ye-merry-gentlemen":["Em",""],"o-little-town-of-bethlehem":["G","St. Louis"],"angels-we-have-heard-on-high":["G","Gloria"],"what-child-is-this":["Em","Greensleeves"],"we-three-kings":["Em",""],"it-came-upon-the-midnight-clear":["G","Carol"],"o-come-o-come-emmanuel":["Em",""],"good-king-wenceslas":["G",""],"deck-the-halls":["D",""],"jingle-bells":["G",""],"angels-from-the-realms-of-glory":["G","Regent Square"],"once-in-royal-davids-city":["G","Irby"],"in-the-bleak-midwinter":["G","Cranham"],"the-holly-and-the-ivy":["G",""],"i-saw-three-ships":["G",""],"the-twelve-days-of-christmas":["G",""],"while-shepherds-watched-their-flocks":["G","Winchester Old"],"i-heard-the-bells-on-christmas-day":["G","Waltham"],"up-on-the-housetop":["G",""],"jolly-old-saint-nicholas":["G",""],"the-friendly-beasts":["G","Orientis Partibus"],"good-christian-men-rejoice":["G","In dulci jubilo"],"ding-dong-merrily-on-high":["G",""],"auld-lang-syne":["G",""],"christmas-is-coming":[],"twas-the-night-before-christmas":[]};
+const family="jingle-bells deck-the-halls away-in-a-manger the-twelve-days-of-christmas up-on-the-housetop jolly-old-saint-nicholas the-friendly-beasts ding-dong-merrily-on-high christmas-is-coming twas-the-night-before-christmas auld-lang-syne".split(" ");
 const bare=s=>s.replace(/\[[^\]]+\]/g,'');
 const plain=s=>s.toLowerCase().normalize('NFD').replace(/[^a-z0-9 \n]/g,'').replace(/\s+/g,' ').trim();
 const songs=raw.trim().split('\n===\n').map(s=>{
   const n=s.indexOf('\n'),[title,by]=s.slice(0,n).split('|');let body=s.slice(n+1);if(body==='TWELVE')body=twelve;
   let ref='';const st=body.split('\n\n').map(v=>{if(v[0]==='*')ref=v.slice(1);return v[0]==='*'||v==='@'?{r:1,l:ref.split('\n')}:{l:v.split('\n')}});
   return{id:plain(title).replace(/ /g,'-'),title,by,st,key:plain(bare(title+' '+by+' '+st.map(x=>x.l.join(' ')).join(' '))),text:title+'\n\n'+st.map(x=>x.l.join('\n')).join('\n\n')}});
+// Songs still in copyright: titles only, each opening a YouTube karaoke search.
+const extra=['Frosty the Snowman','Let It Snow! Let It Snow! Let It Snow!','The Little Drummer Boy','Rudolph the Red-Nosed Reindeer',"Santa Claus Is Comin' to Town",'Silver Bells','White Christmas','Winter Wonderland'];
 const $=i=>document.getElementById(i),load=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},store=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-let saved=load('carols-saved',[]),size=load('carols-size',21),only=false,fam=false,cur=null,y=0;
+let saved=load('carols-saved',[]),size=load('carols-size',21),only=false,fam=false,more=false,cur=null,y=0;
 const star='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.700 5.900 6.300.7-4.700 4.300 1.300 6.300L12 17l-5.600 3.200 1.300-6.300L3 9.600l6.300-.7z"/></svg>';
 const shown=()=>{const q=plain($('q').value);return songs.filter(s=>(!only||saved.includes(s.id))&&(!fam||family.includes(s.id))&&s.key.includes(q))};
-const list=()=>{const a=shown();
-  $('list').innerHTML=a.map(s=>`<li><a href="#${s.id}"><b>${s.title}</b><i>${bare(s.st[0].l[0])}</i></a><button class="star" data-id="${s.id}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${s.title}">${star}</button></li>`).join('');
-  $('none').hidden=a.length>0;$('none').textContent=only&&!saved.length?'Nothing saved yet. Tap the star beside a carol to add it to your singing list.':'No carol matches that. Try fewer words.';
-  $('all').setAttribute('aria-pressed',!only&&!fam);$('fam').setAttribute('aria-pressed',fam);$('fav').setAttribute('aria-pressed',only)};
+const list=()=>{const a=more?[]:shown(),q=plain($('q').value),x=more||(q&&!only&&!fam)?extra.filter(t=>plain(t).includes(q)):[];
+  $('list').innerHTML=a.map(s=>`<li><a href="#${s.id}"><b>${s.title}</b><i>${bare(s.st[0].l[0])}</i></a><button class="star" data-id="${s.id}" aria-pressed="${saved.includes(s.id)}" aria-label="Save ${s.title}">${star}</button></li>`).join('')
+    +x.map(t=>`<li><a href="https://www.youtube.com/results?search_query=${encodeURIComponent(t+' karaoke')}" target="_blank" rel="noopener"><b>${t}</b><i>Find karaoke on YouTube</i></a></li>`).join('');
+  $('none').hidden=a.length+x.length>0;$('none').textContent=only&&!saved.length?'Nothing saved yet. Tap the star beside a carol to add it to your singing list.':'No carol matches that. Try fewer words.';
+  $('all').setAttribute('aria-pressed',!only&&!fam&&!more);$('yt').setAttribute('aria-pressed',more);$('fam').setAttribute('aria-pressed',fam);$('fav').setAttribute('aria-pressed',only)};
 const mark=()=>{$('keep').innerHTML=star;$('keep').setAttribute('aria-pressed',saved.includes(cur.id));$('keep').setAttribute('aria-label','Save '+cur.title)};
 const flip=id=>{saved=saved.includes(id)?saved.filter(x=>x!==id):[...saved,id];store('carols-saved',saved);list()};
 const scale=()=>{document.documentElement.style.setProperty('--s',size+'px');store('carols-size',size)};
@@ -1206,7 +1248,7 @@ const route=()=>{const s=songs.find(s=>'#'+s.id===location.hash);
   else if(cur){cur=null;$('song').hidden=true;$('home').hidden=false;list();scrollTo(0,y)}};
 const step=d=>{let a=shown();if(!a.includes(cur))a=songs;location.hash=a[(a.indexOf(cur)+d+a.length)%a.length].id};
 $('q').addEventListener('input',list);
-$('all').onclick=()=>{only=fam=false;list()};$('fam').onclick=()=>{only=false;fam=true;list()};$('fav').onclick=()=>{fam=false;only=true;list()};
+$('all').onclick=()=>{only=fam=more=false;list()};$('fam').onclick=()=>{only=more=false;fam=true;list()};$('fav').onclick=()=>{fam=more=false;only=true;list()};$('yt').onclick=()=>{only=fam=false;more=true;list()};
 $('list').addEventListener('click',e=>{const b=e.target.closest('.star');if(b){const id=b.dataset.id;flip(id);document.querySelector(`[data-id="${id}"]`)?.focus()}});
 $('keep').onclick=()=>{flip(cur.id);mark()};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
@@ -1215,8 +1257,8 @@ $('copy').onclick=async()=>{let m='Copied';try{await navigator.clipboard.writeTe
 addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')location.hash='carols'});
 [0,1,2].forEach(i=>$('m'+i).onclick=()=>{mode=i;store('carols-mode',i);draw()});$('down').onclick=()=>turn(-1);$('up').onclick=()=>turn(1);
 addEventListener('hashchange',route);
-const start=d=>{if(d?.q)$('q').value=d.q;only=!!d?.only;fam=!!d?.fam;scale();list();route()};
-const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,only,fam}));
+const start=d=>{if(d?.q)$('q').value=d.q;only=!!d?.only;fam=!!d?.fam;more=!!d?.more;scale();list();route()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({q:$('q').value,only,fam,more}));
 hot?.ready?hot.ready(start):start(hot?.data);
 }
 </script></body></html>
