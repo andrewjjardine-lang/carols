@@ -2,7 +2,8 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Christmas carol book</title>
-<meta name="claude:search" content="A Christmas carol songbook with the words and guitar or piano chords to 33 traditional carols, songs and a poem. Search by title or any remembered line, open a carol in large type, see chord shapes, change the key and text size, step to the next one, copy the words and save favourites as a singing list. A More to sing list opens YouTube karaoke searches for modern songs. Cranberry sky over a snowy village church. Also: carol lyrics app, hymn sheet, sing-along book.">
+<meta name="claude:search" content="A Christmas carol songbook with the words and guitar or piano chords to 33 traditional carols, songs and a poem. Search by title or any remembered line, open a carol in large type, see chord shapes, change the key and text size, step to the next one, copy the words and save favourites as a singing list. A full-screen slide show plays the words a few lines at a time for karaoke on a TV. A More to sing list opens YouTube karaoke searches for modern songs. Cranberry sky over a snowy village church. Also: carol lyrics app, hymn sheet, sing-along book.">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Carols">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Alegreya:ital,wght@0,400;0,600;1,400&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#260a12);--ink:light-dark(#2b0d14,#fbeef0);--soft:light-dark(#74505a,#d3aab3);--line:light-dark(#ecd9dd,#4b1f2b);--red:#a3162e;--link:light-dark(#a3162e,#ff9aa8);--tree:light-dark(#1f5c43,#12382b);--far:light-dark(#f3cfd3,#4a1522)}
@@ -57,7 +58,7 @@ button,input{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;ba
 <style>
 #song header{background:var(--red);color:#fff;padding-block:10px 26px}#song header a{color:#fff;display:inline-flex;align-items:center;min-height:44px}
 .top{display:flex;justify-content:space-between}#song .star{color:#fff}#song :is(header) :focus-visible{outline-color:#fff}
-h2{font-size:clamp(32px,7vw,48px);padding-top:8px;outline:0}#by{margin:10px 0 0}
+h2{font-size:clamp(32px,7vw,48px);padding-top:8px;outline:0}#by{margin:10px 0 0}#show{margin-top:16px;padding:0 20px;border-radius:22px;background:#fff;color:#8f1327;font-weight:600}
 #words{font-size:var(--s,21px);line-height:1.45;padding-block:26px 120px}
 #words p{margin:0 0 1.2em;max-width:36em}#words span{display:block;padding-left:1.2em;text-indent:-1.2em}
 #words .r{font-style:italic;color:var(--link)}
@@ -73,13 +74,28 @@ nav .w{display:flex;justify-content:space-between;gap:4px;padding-block:6px}nav 
 #words .n{white-space:nowrap}#words :is(.n,.c){display:inline;padding:0;text-indent:0}#words .c{display:inline-block}
 #words .c b{display:block;font:600 .8em/1.25 Alegreya,Georgia,serif;font-style:normal;color:var(--link);padding-right:.35em;min-height:1.25em}
 </style>
-<header><div class="w"><div class="top"><a href="#carols" id="back">All carols</a><button class="star" id="keep"></button></div><h2 id="t" tabindex="-1"></h2><p id="by"></p></div></header>
+<header><div class="w"><div class="top"><a href="#carols" id="back">All carols</a><button class="star" id="keep"></button></div><h2 id="t" tabindex="-1"></h2><p id="by"></p><button id="show">Start slide show</button></div></header>
 <div class="w bar"><div class="seg" role="group" aria-label="Show"><button id="m0">Words</button><button id="m1">Guitar</button><button id="m2">Piano</button></div>
 <div class="key" id="keys"><button id="down" aria-label="Lower the key">−</button><output id="key"></output><button id="up" aria-label="Raise the key">+</button></div></div>
 <div id="dia" class="w" tabindex="0" role="group" aria-label="Chord shapes"></div><p id="hint" class="w"></p>
 <div id="words" class="w"></div>
 <nav aria-label="Carol controls"><div class="w"><button id="prev">Previous</button><button id="less" aria-label="Smaller text">A−</button><button id="more" aria-label="Larger text">A+</button><button id="copy">Copy</button><button id="next">Next</button></div></nav>
 </article>
+<section id="slides" hidden aria-label="Slide show">
+<style>
+.on,.on body{background:#2a0510;overflow:hidden}
+#slides{position:fixed;inset:0;z-index:9;background:linear-gradient(#2a0510,#5a0e20);color:#fff;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;cursor:pointer;touch-action:manipulation}
+#stage{flex:1;overflow:hidden;display:grid;place-items:center;margin:3vh 4vw 0}
+#line{text-align:center;line-height:1.28;font-weight:600}#line.wide{white-space:nowrap}#line.r{color:#ffe7a6}#line.t{font:400 1em/1.15 "Young Serif",Georgia,serif}
+#line span{display:block}#line.t span+span{font-size:.42em;padding-top:.6em;color:#f3cfd3}
+#soon{height:26px;margin:0 4vw 6px;text-align:center;color:#e3b3bc;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ctl{display:flex;justify-content:center;gap:4px;padding:0 8px 8px;transition:opacity .4s}#ctl.off:not(:focus-within){opacity:0;pointer-events:none}
+#ctl button{padding:0 11px;border-radius:22px;background:#7a1a2e;color:#fff;white-space:nowrap}#ctl #play{background:#fff;color:#8f1327;font-weight:600;min-width:68px}
+#slides :focus-visible{outline-color:#fff}
+</style>
+<div id="stage"><div id="line"></div></div><div id="soon"></div>
+<div id="ctl"><button id="sx">Close</button><button id="sb" aria-label="Previous slide">Back</button><button id="play">Play</button><button id="slow">Slower</button><button id="fast">Faster</button></div>
+</section>
 <script>
 {
 // Each carol: title | credit, then stanzas split by blank lines. "*" starts a refrain; "@" repeats it. [G] marks a chord
@@ -1244,8 +1260,8 @@ const turn=d=>{const n=((keys[cur.id]||0)+d+18)%12-6;keys[cur.id]=n;store('carol
 const route=()=>{const s=songs.find(s=>'#'+s.id===location.hash);
   if(s){if(!cur)y=scrollY;cur=s;$('t').textContent=s.title;$('by').textContent=s.by;
     draw();
-    mark();$('home').hidden=true;$('song').hidden=false;scrollTo(0,0);$('t').focus({preventScroll:true})}
-  else if(cur){cur=null;$('song').hidden=true;$('home').hidden=false;list();scrollTo(0,y)}};
+    mark();$('home').hidden=true;$('song').hidden=false;scrollTo(0,0);$('t').focus({preventScroll:true});if(live){build();paint()}}
+  else if(cur){if(live)close();cur=null;$('song').hidden=true;$('home').hidden=false;list();scrollTo(0,y)}};
 const step=d=>{let a=shown();if(!a.includes(cur))a=songs;location.hash=a[(a.indexOf(cur)+d+a.length)%a.length].id};
 $('q').addEventListener('input',list);
 $('all').onclick=()=>{only=fam=more=false;list()};$('fam').onclick=()=>{only=more=false;fam=true;list()};$('fav').onclick=()=>{fam=more=false;only=true;list()};$('yt').onclick=()=>{only=fam=false;more=true;list()};
@@ -1254,7 +1270,27 @@ $('keep').onclick=()=>{flip(cur.id);mark()};
 $('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
 $('less').onclick=()=>{size=Math.max(17,size-2);scale()};$('more').onclick=()=>{size=Math.min(41,size+2);scale()};
 $('copy').onclick=async()=>{let m='Copied';try{await navigator.clipboard.writeText(mode&&info[cur.id][0]?cur.text.replace(/\[([^\]]+)\]/g,(m,c)=>`[${shift(c)}]`):bare(cur.text))}catch{m='Not allowed'}$('copy').textContent=m;setTimeout(()=>$('copy').textContent='Copy',1500)};
-addEventListener('keydown',e=>{if(!cur)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')location.hash='carols'});
+// Slide show: one short group of lines at a time; after the last, the next carol in the current list.
+let deck=[],at=0,live=false,going=false,pace=load('carols-pace',4),tick=0,fade=0,lock=null;
+const build=()=>{deck=[{t:1,l:[cur.title,cur.by]}];cur.st.forEach(v=>{const n=v.l.length,k=n>5?Math.ceil(n/4):1,z=Math.ceil(n/k);for(let i=0;i<n;i+=z)deck.push({r:v.r,l:v.l.slice(i,i+z).map(bare)})});at=0};
+const fit=()=>{const e=$('line'),b=$('stage'),wide=innerWidth>innerHeight&&!deck[at].t;e.classList.toggle('wide',wide);let lo=16,hi=deck[at].t?Math.min(110,innerWidth/8):170;
+  while(hi-lo>1){const m=(lo+hi)/2;e.style.fontSize=m+'px';if(e.scrollHeight<=b.clientHeight&&e.scrollWidth<=b.clientWidth&&e.offsetWidth<=b.clientWidth)lo=m;else hi=m}e.style.fontSize=lo+'px'};
+const wake=async()=>{try{lock=await navigator.wakeLock.request('screen');if(!live)lock.release()}catch{}};
+const peek=()=>{$('ctl').classList.remove('off');clearTimeout(fade);fade=setTimeout(()=>$('ctl').classList.add('off'),4000)};
+const paint=()=>{const d=deck[at],n=deck[at+1];$('line').className=(d.r?'r ':'')+(d.t?'t':'');$('line').innerHTML=d.l.map(l=>`<span>${l}</span>`).join('');
+  $('soon').textContent=n?'Next: '+n.l[0]:'End of carol';$('play').textContent=going?'Pause':'Play';fit();
+  clearTimeout(tick);if(going)tick=setTimeout(()=>go(1),(d.t?5:Math.max(2,d.l.length)*pace)*1000)};
+const go=d=>{if(at+d<0)return;if(at+d<deck.length){at+=d;paint()}else step(1)};
+const close=()=>{live=going=false;clearTimeout(tick);clearTimeout(fade);$('slides').hidden=true;document.documentElement.classList.remove('on');lock?.release?.().catch(()=>{});lock=null};
+const speed=d=>{pace=Math.min(10,Math.max(1.5,pace+d));store('carols-pace',pace);paint();$('soon').textContent=pace+' seconds a line'};
+$('show').onclick=()=>{live=true;build();$('slides').hidden=false;document.documentElement.classList.add('on');paint();peek();wake();$('show').blur()};
+$('slides').addEventListener('click',e=>{const b=e.target.closest('button');peek();if(!b)return go(e.clientX<innerWidth/4?-1:1);if(e.detail)b.blur();
+  ({sx:close,sb:()=>go(-1),play:()=>{going=!going;paint()},slow:()=>speed(.5),fast:()=>speed(-.5)})[b.id]()});
+addEventListener('resize',()=>{if(live)fit()});document.fonts?.ready.then(()=>{if(live)fit()});
+document.addEventListener('visibilitychange',()=>{if(live&&!document.hidden)wake()});
+addEventListener('keydown',e=>{if(live){const k=e.key,b=e.target.closest?.('button');if(b&&(k==='Enter'||k===' '))return;
+  if(['ArrowRight','ArrowDown','PageDown','Enter',' '].includes(k)){e.preventDefault();go(1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(-1)}else if(k==='Escape')close();else if(k==='p'){going=!going;paint()}return}
+  if(!cur)return;if(e.key==='ArrowRight')step(1);if(e.key==='ArrowLeft')step(-1);if(e.key==='Escape')location.hash='carols'});
 [0,1,2].forEach(i=>$('m'+i).onclick=()=>{mode=i;store('carols-mode',i);draw()});$('down').onclick=()=>turn(-1);$('up').onclick=()=>turn(1);
 addEventListener('hashchange',route);
 const start=d=>{if(d?.q)$('q').value=d.q;only=!!d?.only;fam=!!d?.fam;more=!!d?.more;scale();list();route()};
